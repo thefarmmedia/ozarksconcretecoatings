@@ -39,19 +39,20 @@ for (const service of document.querySelectorAll('.svc-item')) {
   service.addEventListener('focus', previewService);
 }
 
-const quoteLink = document.querySelector('#home-quote-link');
-let calculatorLoading;
-let form;
+const quoteForm = document.querySelector('#quote-form iframe');
+const quoteOrigin = new URL(quoteForm.src).origin;
 
-function openQuote() {
-  form = document.createElement('iframe');
-  form.title = 'Ozarks Concrete Coatings free quote form';
-  form.src = quoteLink.href;
-  quoteLink.after(form);
-  quoteLink.textContent = 'Open form in a new tab';
-  quoteLink.target = '_blank';
-  quoteLink.rel = 'noopener';
-}
+window.addEventListener('message', event => {
+  if (event.origin !== quoteOrigin || event.source !== quoteForm.contentWindow) return;
+  if (typeof event.data !== 'string') return;
+  const [action, value] = event.data.split(':');
+  const height = Number(value);
+  if (!Number.isInteger(height) || height < 1 || height > 10000) return;
+  if (action === 'setHeight') quoteForm.height = height;
+  if (action === 'setMinHeight') quoteForm.style.minHeight = height + 'px';
+});
+
+let calculatorLoading;
 
 function loadCalculator() {
   if (calculatorLoading) return;
@@ -71,15 +72,7 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (!link) return;
   const href = link.getAttribute('href');
-  if (href === '#quote-form' && !form) openQuote();
   if (href === '#calcSection') loadCalculator();
-});
-
-quoteLink.addEventListener('click', event => {
-  if (form || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  openQuote();
-  form.focus();
 });
 
 if (location.hash === '#calcSection') loadCalculator();
