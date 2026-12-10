@@ -111,7 +111,7 @@
           <div class="field-pair">
             <div class="calculator-field">
               <label for="zip">ZIP code</label>
-              <input id="zip" type="text" placeholder="65804" autocomplete="postal-code" inputmode="numeric" required/>
+              <input id="zip" type="text" placeholder="65714" autocomplete="postal-code" inputmode="numeric" required/>
             </div>
             <div class="calculator-field">
               <label for="bestContactTime">Best time to contact you (optional)</label>
