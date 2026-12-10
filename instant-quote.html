@@ -530,6 +530,7 @@
           <p class="unlock-sub">Enter your info below to instantly reveal your ballpark quote. We'll also send you our available install dates for your area.</p>
 
           <form id="leadForm" onsubmit="revealPrice(event)">
+            <p hidden><label>Leave this field empty <input id="calculatorBotField" name="bot-field" type="text" autocomplete="off" tabindex="-1"/></label></p>
             <div class="frow">
               <div class="fg"><label>First Name</label><input id="fname" type="text" placeholder="John" required/></div>
               <div class="fg"><label>Last Name</label><input id="lname" type="text" placeholder="Smith" required/></div>
@@ -537,10 +538,11 @@
             <div class="fg"><label>Phone Number</label><input id="phone" type="tel" placeholder="417-555-0000" required/></div>
             <div class="fg"><label>Email Address</label><input id="email" type="email" placeholder="you@email.com" required/></div>
             <div class="fg"><label>ZIP Code</label><input id="zip" type="text" placeholder="65804" required/></div>
-            <div class="sms-note">By submitting this form, you agree to receive SMS messages from Ozarks Concrete Coatings regarding your estimate request, appointment scheduling, and project updates. Message and data rates may apply. Reply STOP to unsubscribe.</div>
+            <div class="sms-note" id="calculatorSmsNote">By submitting this form, you agree to receive SMS messages from Ozarks Concrete Coatings regarding your estimate request, appointment scheduling, and project updates. Message and data rates may apply. Reply STOP to unsubscribe.</div>
+            <p id="calculatorSubmitError" role="alert" style="color:var(--white);font-size:14px;margin:0 0 12px" hidden></p>
             <button type="submit" class="btn-main" id="unlockBtn">🔓 Reveal My Price Range →</button>
           </form>
-          <button class="btn-reset" onclick="backToStep1()">← Back to Project Details</button>
+          <button class="btn-reset" id="backToProjectBtn" onclick="backToStep1()">← Back to Project Details</button>
         </div>
       </div>
 
@@ -676,7 +678,7 @@
 </div>
 
 <script>
-  // ── GHL WEBHOOK ──────────────────────────────────────────────────────────
+  // ── VISUALIZER COLOR ────────────────────────────────────────────────────
   const visualizerColors = ["Houndstooth", "Arrowhead", "Mushroom", "Nightfall", "Outback", "Ozark", "Tidal-Wave", "Wombat", "Creekbed", "Domino", "Carbon", "Safari", "Shoreline", "Orbit", "Feather-Grey", "Gravel", "Coyote", "Raven", "Glacier", "Cascade", "Agate", "Denali", "Europa", "Husky", "Yukon", "Yosemite", "Slate"];
   const requestedColor = new URLSearchParams(window.location.search).get('color');
   const visualizerColor = visualizerColors.includes(requestedColor) ? requestedColor : null;
@@ -686,7 +688,8 @@
     selection.textContent = 'Your visualizer color: ' + visualizerColor.replaceAll('-', ' ') + '. We’ll include this preference with your estimate request.';
     document.getElementById('sqftInput').closest('.calc-panel, .calc-card, section').prepend(selection);
   }
-  const WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/89Z35Kec8GmMXb7deCkL/webhook-trigger/6697da81-4b7f-4109-a0ae-cd3a90e0bb56';
+  // Set to 'ghl-webhook' to restore the previous calculator submission route.
+  const CALCULATOR_LEAD_DESTINATION = 'netlify-forms';
 
   // ── STATE ────────────────────────────────────────────────────────────────
   let state = {
@@ -696,7 +699,6 @@
     condition: 'good',
     layout: 'standard'
   };
-  let savedLead = null;
 
   // ── NAV ──────────────────────────────────────────────────────────────────
   document.getElementById('hbtn').addEventListener('click', () => {
@@ -786,6 +788,7 @@
   }
 
   function backToStep1() {
+    document.getElementById('calculatorSubmitError').hidden = true;
     document.getElementById('step1Panel').style.display = 'block';
     document.getElementById('step2Panel').style.display = 'none';
     document.getElementById('step1Item').classList.add('active');
@@ -800,16 +803,18 @@
     e.preventDefault();
 
     const btn = document.getElementById('unlockBtn');
-    btn.disabled = true;
-    btn.textContent = 'Calculating...';
+    if (btn.disabled || document.getElementById('step2Panel').style.display === 'none') return;
+
+    const backBtn = document.getElementById('backToProjectBtn');
+    const error = document.getElementById('calculatorSubmitError');
+    const originalLabel = btn.textContent;
+    error.hidden = true;
 
     const fname = document.getElementById('fname').value.trim();
     const lname = document.getElementById('lname').value.trim();
     const phone = document.getElementById('phone').value.trim();
     const email = document.getElementById('email').value.trim();
     const zip = document.getElementById('zip').value.trim();
-
-    savedLead = { fname, lname, phone, email, zip };
 
     const est = calcEstimate();
 
@@ -821,7 +826,7 @@
       email,
       zip,
       sms_consent: true,
-      sms_consent_text: 'By submitting this form, you agree to receive SMS messages from Ozarks Concrete Coatings regarding your estimate request, appointment scheduling, and project updates. Message and data rates may apply. Reply STOP to unsubscribe.',
+      sms_consent_text: document.getElementById('calculatorSmsNote').textContent.trim(),
       source: 'Ozarks Concrete Coatings Instant Calculator',
       page: window.location.href,
       project_type: state.type,
@@ -837,20 +842,55 @@
       estimate_range: `$${est.low.toLocaleString()} - $${est.high.toLocaleString()}`
     };
 
+    btn.disabled = true;
+    backBtn.disabled = true;
+    btn.textContent = 'Calculating...';
+
     try {
-      await fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+      const botField = document.getElementById('calculatorBotField');
+      if (botField.value) throw new Error('Honeypot field was filled');
+      await submitCalculatorLead(payload, botField.value);
     } catch (err) {
-      console.error('Webhook error:', err);
+      console.error('Calculator submission failed:', err);
+      error.textContent = 'We couldn’t confirm your request. Your details are still here. Please try again or call 417-402-6821.';
+      error.hidden = false;
+      return;
+    } finally {
+      btn.disabled = false;
+      backBtn.disabled = false;
+      btn.textContent = originalLabel;
     }
 
     showResult(est);
+  }
 
-    btn.disabled = false;
-    btn.textContent = '🔓 Reveal My Price Range →';
+  async function submitCalculatorLead(payload, botField) {
+    const signal = AbortSignal.timeout?.(15000);
+    if (CALCULATOR_LEAD_DESTINATION === 'ghl-webhook') {
+      const WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/89Z35Kec8GmMXb7deCkL/webhook-trigger/6697da81-4b7f-4109-a0ae-cd3a90e0bb56';
+      const response = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal
+      });
+      if (!response.ok) throw new Error(`GoHighLevel returned HTTP ${response.status}`);
+      return;
+    }
+
+    const body = new URLSearchParams({
+      ...payload,
+      'form-name': 'calculator-leads',
+      'bot-field': botField,
+      visualizer_color: payload.visualizer_color || ''
+    });
+    const response = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString(),
+      signal
+    });
+    if (!response.ok) throw new Error(`Netlify Forms returned HTTP ${response.status}`);
   }
 
   function showResult(est) {
@@ -914,7 +954,8 @@
 
   function resetCalc() {
     state = { type: 'garage', sqft: null, system: 'flake', condition: 'good', layout: 'standard' };
-    savedLead = null;
+    document.getElementById('calculatorBotField').value = '';
+    document.getElementById('calculatorSubmitError').hidden = true;
 
     document.getElementById('sqftInput').value = '';
     document.getElementById('layoutSelect').value = 'standard';
@@ -958,5 +999,31 @@
 <script src="/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/vendor/lenis.min.js" defer></script>
 <script src="/motion.js" defer></script>
+<!-- Netlify registers this static form and its fields from the published HTML. -->
+<form name="calculator-leads" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="calculator-leads"/>
+  <input type="text" name="bot-field"/>
+  <input type="text" name="name"/>
+  <input type="text" name="firstName"/>
+  <input type="text" name="lastName"/>
+  <input type="text" name="phone"/>
+  <input type="email" name="email"/>
+  <input type="text" name="zip"/>
+  <input type="text" name="sms_consent"/>
+  <input type="text" name="sms_consent_text"/>
+  <input type="text" name="source"/>
+  <input type="text" name="page"/>
+  <input type="text" name="project_type"/>
+  <input type="text" name="sqft"/>
+  <input type="text" name="coating_system"/>
+  <input type="text" name="visualizer_color"/>
+  <input type="text" name="concrete_condition"/>
+  <input type="text" name="project_layout"/>
+  <input type="text" name="low_estimate"/>
+  <input type="text" name="high_estimate"/>
+  <input type="text" name="low_rate_per_sqft"/>
+  <input type="text" name="high_rate_per_sqft"/>
+  <input type="text" name="estimate_range"/>
+</form>
 </body>
 </html>
