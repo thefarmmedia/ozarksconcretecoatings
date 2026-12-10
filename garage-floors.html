@@ -423,7 +423,7 @@
         <div class="pt"><div class="ic">💪</div>Epoxy-Polyurea Hybrid</div>
       </div>
       <div class="ph-ctas">
-        <a href="#quote-form" class="btn btn-red">Get Free Quote →</a>
+        <a href="/contact.html#quote-form" class="btn btn-red">Get Free Quote →</a>
         <a href="tel:4174026821" class="btn btn-outline">📞 417.402.6821</a>
       </div>
     </div>
@@ -431,37 +431,7 @@
     <!-- QUOTE FORM -->
     <div class="sform" id="quote-form">
       <div class="sf-head">Get Your Free Quote<span class="sf-sub">Garage floor · No obligation · Fast response</span></div>
-      <div class="frow">
-        <div class="fg"><label>First Name</label><input type="text" placeholder="John" name="firstName"/></div>
-        <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith" name="lastName"/></div>
-      </div>
-      <div class="fg"><label>Phone</label><input type="tel" placeholder="417-555-0000" name="phone"/></div>
-      <div class="fg"><label>Email</label><input type="email" placeholder="you@email.com" name="email"/></div>
-      <div class="fg">
-        <label>Garage Size</label>
-        <select name="squareFootage">
-          <option value="">Select...</option>
-          <option>1-Car Garage (~200 sq ft)</option>
-          <option>2-Car Garage (~400–500 sq ft)</option>
-          <option>3-Car Garage (~600–800 sq ft)</option>
-          <option>Oversized / RV Garage</option>
-          <option>Not Sure</option>
-        </select>
-      </div>
-      <div class="fg">
-        <label>Coating System</label>
-        <select name="service">
-          <option value="">Select...</option>
-          <option>Full Flake (most popular)</option>
-          <option>Metallic Epoxy</option>
-          <option>Solid Color</option>
-          <option>Not Sure — Need Advice</option>
-        </select>
-      </div>
-      <div class="fg"><label>City / Zip</label><input type="text" placeholder="Springfield, MO or 65804" name="cityZip"/></div>
-      <div class="fg"><label>Floor Condition</label><textarea placeholder="Any cracks, oil stains, previous coatings?" name="floorCondition"></textarea></div>
-      <button class="btn btn-red fsub" onclick="submitForm(this)">Submit Quote Request →</button>
-      <p class="fnote">🔒 Private. No spam. Response within 1 business day.</p>
+      <a class="btn btn-red fsub" href="/contact.html#quote-form">Open the Free Quote Form →</a>
     </div>
   </div>
 </section>
@@ -523,7 +493,7 @@
           <div class="qf-row"><span class="qf-label">Basecoat System</span><span class="qf-val">Epoxy-Polyurea Hybrid</span></div>
           <div class="qf-row"><span class="qf-label">Hot Tire Proof</span><span class="qf-val" style="color:#4caf50">✓ Yes</span></div>
           <div class="qf-row"><span class="qf-label">UV Stable</span><span class="qf-val" style="color:#4caf50">✓ Yes</span></div>
-          <a href="#quote-form" class="btn btn-red" style="width:100%;text-align:center;margin-top:16px;display:block">Get Free Quote</a>
+          <a href="/contact.html#quote-form" class="btn btn-red" style="width:100%;text-align:center;margin-top:16px;display:block">Get Free Quote</a>
           <a href="tel:4174026821" style="display:block;text-align:center;margin-top:10px;font-family:var(--font-c);font-size:14px;font-weight:700;color:var(--gray-light)">Or call 417.402.6821</a>
         </div>
       </div>
@@ -831,7 +801,7 @@
 <div class="cta-band">
   <h2>Ready for a Floor You'll Love?</h2>
   <p>Free quote · No obligation · SW Missouri's #1 Floor Contractor</p>
-  <a href="#quote-form" class="btn btn-white">Get My Free Garage Floor Quote</a>
+  <a href="/contact.html#quote-form" class="btn btn-white">Get My Free Garage Floor Quote</a>
 </div>
 
 <!-- REVIEWS -->
@@ -963,7 +933,7 @@
 <!-- STICKY MOBILE -->
 <div class="sticky-mob">
   <a href="tel:4174026821" class="s-call">📞 417.402.6821</a>
-  <a href="#quote-form" class="s-quote">Free Quote</a>
+  <a href="/contact.html#quote-form" class="s-quote">Free Quote</a>
 </div>
 
 <script>
@@ -977,7 +947,7 @@
   });
   const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');obs.unobserve(x.target);}});},{threshold:0.08});
   document.querySelectorAll('.rev').forEach(r=>obs.observe(r));
-  async function submitForm(btn){var card=btn.closest('#quote-form, .sform, .contact-form-card, .big-form, .hform');if(!card)return;var fields=card.querySelectorAll('input[name], select[name], textarea[name]');var data={};fields.forEach(function(f){data[f.name]=f.value.trim();});var errEl=card.querySelector('.form-err');if(!data.firstName&&!data.phone){if(!errEl){errEl=document.createElement('div');errEl.className='form-err';errEl.style.cssText='color:#ff6b6b;font-size:13px;margin-top:10px;text-align:center';btn.insertAdjacentElement('afterend',errEl);}errEl.textContent='Please enter your name and phone number so we can reach you.';return;}if(errEl)errEl.remove();data.page_url=location.href;data.page_title=document.title;var origText=btn.textContent;btn.disabled=true;btn.textContent='Sending...';try{await fetch('https://services.leadconnectorhq.com/hooks/89Z35Kec8GmMXb7deCkL/webhook-trigger/71ba41c7-fff3-428f-8d43-834c5bbcb359',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}catch(err){console.error('Webhook error:',err);}var wrap=document.createElement('div');wrap.style.cssText='text-align:center;padding:24px 10px';wrap.innerHTML='<div style="font-size:38px;margin-bottom:10px">\u2705</div><div style="font-family:var(--font-c);font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Request Sent!</div><div style="font-size:14px;color:var(--gray-light);line-height:1.6">We\'ll be in touch within 1 business day.<br/>For immediate help call <a href="tel:4174026821" style="color:var(--red);font-weight:700">417.402.6821</a>.</div>';card.innerHTML='';card.appendChild(wrap);}</script>
+</script>
 <script>document.querySelectorAll(".cur-yr").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 <script src="/vendor/gsap.min.js" defer></script>
 <script src="/vendor/ScrollTrigger.min.js" defer></script>

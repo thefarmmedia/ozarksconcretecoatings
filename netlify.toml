@@ -28,6 +28,19 @@
   status = 301
   force = true
 
+# Temporarily retire the floor visualizer while keeping old links useful.
+[[redirects]]
+  from = "/floor-visualizer.html"
+  to = "/colors.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/floor-visualizer"
+  to = "/colors.html"
+  status = 302
+  force = true
+
 # Legacy WordPress URL migration (old trailing-slash routes -> current pages)
 [[redirects]]
   from = "/about/"

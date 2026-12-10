@@ -250,26 +250,9 @@ footer{background:var(--black);border-top:2px solid var(--red);padding:36px 40px
         <a href="tel:4174026821" class="btn btn-outline">📞 417.402.6821</a>
       </div>
     </div>
-    <div class="sform">
+    <div class="sform" id="quote-form">
       <div class="sf-head">See If Your Floor Qualifies<span class="sf-sub">Free Inspection · No Obligation</span></div>
-      <div class="frow">
-        <div class="fg"><label>First Name</label><input type="text" placeholder="John" name="firstName"/></div>
-        <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith" name="lastName"/></div>
-      </div>
-      <div class="fg"><label>Phone</label><input type="tel" placeholder="417-555-0000" name="phone"/></div>
-      <div class="fg">
-        <label>Interested Plan</label>
-        <select name="service">
-          <option value="">Select...</option>
-          <option>Basic Clean — One-Time</option>
-          <option>Bi-Annual Plan</option>
-          <option>Quarterly Plan</option>
-          <option>Not Sure — Need Advice</option>
-        </select>
-      </div>
-      <div class="fg"><label>City / Zip</label><input type="text" placeholder="Springfield, MO or 65804" name="cityZip"/></div>
-      <button class="btn btn-red fsub" onclick="submitForm(this)">Submit Request →</button>
-      <p class="fnote">🔒 Private. No spam. Response within 1 business day.</p>
+      <a class="btn btn-red fsub" href="/contact.html#quote-form">Open the Free Quote Form →</a>
     </div>
   </div>
 </section>
@@ -422,7 +405,7 @@ document.querySelectorAll(".fq").forEach(function(q){
 });
 var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("vis");obs.unobserve(x.target);}});},{threshold:0.08});
 document.querySelectorAll(".rev").forEach(function(r){obs.observe(r);});
-async function submitForm(btn){var card=btn.closest('#quote-form, .sform, .contact-form-card, .big-form, .hform');if(!card)return;var fields=card.querySelectorAll('input[name], select[name], textarea[name]');var data={};fields.forEach(function(f){data[f.name]=f.value.trim();});var errEl=card.querySelector('.form-err');if(!data.firstName&&!data.phone){if(!errEl){errEl=document.createElement('div');errEl.className='form-err';errEl.style.cssText='color:#ff6b6b;font-size:13px;margin-top:10px;text-align:center';btn.insertAdjacentElement('afterend',errEl);}errEl.textContent='Please enter your name and phone number so we can reach you.';return;}if(errEl)errEl.remove();data.page_url=location.href;data.page_title=document.title;var origText=btn.textContent;btn.disabled=true;btn.textContent='Sending...';try{await fetch('https://services.leadconnectorhq.com/hooks/89Z35Kec8GmMXb7deCkL/webhook-trigger/71ba41c7-fff3-428f-8d43-834c5bbcb359',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}catch(err){console.error('Webhook error:',err);}var wrap=document.createElement('div');wrap.style.cssText='text-align:center;padding:24px 10px';wrap.innerHTML='<div style="font-size:38px;margin-bottom:10px">\u2705</div><div style="font-family:var(--font-c);font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Request Sent!</div><div style="font-size:14px;color:var(--gray-light);line-height:1.6">We\'ll be in touch within 1 business day.<br/>For immediate help call <a href="tel:4174026821" style="color:var(--red);font-weight:700">417.402.6821</a>.</div>';card.innerHTML='';card.appendChild(wrap);}</script>
+</script>
 <script>document.querySelectorAll(".cur-yr").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 <script src="/vendor/gsap.min.js" defer></script>
 <script src="/vendor/ScrollTrigger.min.js" defer></script>
