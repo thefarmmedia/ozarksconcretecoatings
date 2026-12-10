@@ -7,7 +7,7 @@ Key facts: phone 417.402.6821, email OzarksConcreteCoatings@gmail.com, based in 
 ## Core Pages
 
 - [Home](https://ozarkconcretecoatings.com/): Overview, trust signals, service area map, and free quote / instant price calculator entry points.
-- [About](https://ozarkconcretecoatings.com/about.html): Company background, values, and team.
+- [About](https://ozarkconcretecoatings.com/about.html): Company background, values, and project photos.
 - [Residential Services](https://ozarkconcretecoatings.com/residential.html): Overview of all residential coating services.
 - [Commercial Services](https://ozarkconcretecoatings.com/commercial.html): Overview of all commercial/industrial coating services.
 - [Gallery](https://ozarkconcretecoatings.com/gallery.html): Categorized photo gallery of completed projects (garages, basements, commercial, metallic, patios).
@@ -16,10 +16,7 @@ Key facts: phone 417.402.6821, email OzarksConcreteCoatings@gmail.com, based in 
 - [FAQ](https://ozarkconcretecoatings.com/faq.html): Frequently asked questions on pricing, process, warranty, and service area.
 - [Contact](https://ozarkconcretecoatings.com/contact.html): Contact form, phone, email, and hours.
 - [Instant Price Calculator](https://ozarkconcretecoatings.com/instant-quote.html): Self-serve ballpark price estimate tool.
-- [Floor Visualizer](https://ozarkconcretecoatings.com/floor-visualizer.html): Interactive tool that previews 27 real flake colors on a bare-concrete garage photo, or on a photo the visitor uploads. Runs entirely in the browser; uploaded photos never leave the device.
-- [Warranty](https://ozarkconcretecoatings.com/warranty.html): Full written Lifetime Warranty terms and coverage by surface type.
 - [Floor Maintenance Plans](https://ozarkconcretecoatings.com/floor-maintenance.html): Why floor care matters, DIY care guide, and paid maintenance plan pricing.
-- [Financing](https://ozarkconcretecoatings.com/financing.html): Payment/financing options.
 - [Service Areas](https://ozarkconcretecoatings.com/service-areas.html): Directory of all 50 cities and communities served.
 
 ## Services
@@ -43,7 +40,7 @@ Key facts: phone 417.402.6821, email OzarksConcreteCoatings@gmail.com, based in 
 
 ## Service Area Pages
 
-Dedicated local pages exist for all 50 cities and communities within the 75-mile Springfield, MO service radius, each with local project details, an embedded map, and a free quote form. See the full directory at [Service Areas](https://ozarkconcretecoatings.com/service-areas.html). Major cities include Springfield, Nixa, Ozark, Republic, Branson, Joplin, Carthage, Webb City, Neosho, Monett, Aurora, Willard, Bolivar, Lebanon, and Hollister, MO.
+Dedicated local pages exist for all 50 cities and communities within the 75-mile Springfield, MO service radius, with local project details, service information, and a link to request a quote. See the full directory at [Service Areas](https://ozarkconcretecoatings.com/service-areas.html). Major cities include Springfield, Nixa, Ozark, Republic, Branson, Joplin, Carthage, Webb City, Neosho, Monett, Aurora, Willard, Bolivar, Lebanon, and Hollister, MO.
 
 ## Optional
 
