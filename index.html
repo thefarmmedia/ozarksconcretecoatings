@@ -17,20 +17,57 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"HomeAndConstructionBusiness",
-  "name":"Ozarks Concrete Coatings",
-  "url":"https://ozarkconcretecoatings.com",
-  "logo":"https://ozarkconcretecoatings.com/Logo_with_number.png",
-  "image":"https://ozarkconcretecoatings.com/hero-bg.png",
-  "description":"Southwest Missouri's premier epoxy and polyaspartic floor coating contractor. Serving Springfield, Nixa, Ozark, Branson, Republic, Joplin, and a 75-mile radius.",
-  "telephone":"+14174026821",
-  "email":"OzarksConcreteCoatings@gmail.com",
-  "address":{"@type":"PostalAddress","streetAddress":"1788 N Woodview Rd, Unit B","addressLocality":"Nixa","addressRegion":"MO","postalCode":"65714","addressCountry":"US"},
-  "areaServed":"Southwest Missouri",
-  "aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"199","bestRating":"5","worstRating":"1"},
-  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"}],
-  "sameAs":["https://www.facebook.com/ozarksconcretecoatings","https://www.instagram.com/ozarksconcretecoatings/","https://www.tiktok.com/@ozarksconcretecoatings"]
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Ozarks Concrete Coatings",
+      "url": "https://ozarkconcretecoatings.com/",
+      "logo": "https://ozarkconcretecoatings.com/Logo_with_number.png",
+      "image": "https://ozarkconcretecoatings.com/hero-bg.png",
+      "description": "Southwest Missouri's premier epoxy and polyaspartic floor coating contractor. Serving Springfield, Nixa, Ozark, Branson, Republic, Joplin, and a 75-mile radius.",
+      "telephone": "+14174026821",
+      "email": "OzarksConcreteCoatings@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1788 N Woodview Rd, Unit B",
+        "addressLocality": "Nixa",
+        "addressRegion": "MO",
+        "postalCode": "65714",
+        "addressCountry": "US"
+      },
+      "areaServed": "Southwest Missouri",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/ozarksconcretecoatings",
+        "https://www.instagram.com/ozarksconcretecoatings/",
+        "https://www.tiktok.com/@ozarksconcretecoatings"
+      ],
+      "@id": "https://ozarkconcretecoatings.com/#business"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ozarkconcretecoatings.com/#website",
+      "url": "https://ozarkconcretecoatings.com/",
+      "name": "Ozarks Concrete Coatings",
+      "publisher": {
+        "@id": "https://ozarkconcretecoatings.com/#business"
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -487,6 +524,7 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
 <link rel="stylesheet" href="/layout.css"/>
 <link rel="stylesheet" href="/quote-calculator.css"/>
 <script>(function(d){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=d.documentElement.classList;c.add('m-pre');if(sessionStorage.getItem('m-wipe'))c.add('m-enter');setTimeout(function(){c.remove('m-pre','m-enter')},2500)}catch(e){}})(document)</script>
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96"/>
 </head>
 <body>
 
@@ -579,7 +617,7 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
   <div class="hero-inner">
     <!-- LEFT -->
     <div>
-      <div class="hero-badge">⭐ 5.0 Rating on Google — 199 Google Reviews</div>
+      <div class="hero-badge"><a href="/reviews.html">⭐ 5.0 Rating on Google — 199 Google Reviews</a></div>
       <div class="hero-logo"><img src="Logo_with_number.png" alt="Ozarks Concrete Coatings" style="filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))"/></div>
       <h1 class="hero-h1">Southwest<br/>Missouri's <span class="r">Premier</span><br/>Floor Coatings</h1>
       <p class="hero-sub">Based in Nixa · Serving Springfield and Southwest Missouri</p>
@@ -629,7 +667,7 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
       <h2 class="sp-title">Premier Sports Cars<br/><span style="color:var(--red)">Springfield, MO</span></h2>
       <p class="sp-body">Premier Sports Cars of Springfield trusted Ozarks Concrete Coatings to coat their showroom floor — the same floor that holds Lamborghinis, Ferraris, and some of the most prized vehicles in Southwest Missouri. Our full flake polyaspartic system delivered a showroom-quality finish as tough as it is stunning.</p>
       <div class="sp-badge">🏆 Premier Sports Cars · Springfield, MO · Commercial Full Flake System</div>
-      <a href="/commercial.html" class="btn btn-ghost" style="margin-top:22px;align-self:flex-start">See Commercial Work →</a>
+      <a href="/commercial.html" class="btn btn-ghost showcase-cta" style="margin-top:22px">See Commercial Work →</a>
     </div>
   </div>
 </div>
@@ -1018,7 +1056,7 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
 </section>
 
 <!-- ALL SERVICE AREAS -->
-<section style="background:var(--black);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:64px 48px">
+<section class="sec" style="background:var(--black);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
   <div style="max-width:1360px;margin:0 auto">
     <div style="text-align:center;margin-bottom:38px" class="rev">
       <div style="font-family:var(--font-c);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:8px">75-Mile Service Radius</div>

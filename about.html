@@ -191,6 +191,7 @@
 <link rel="stylesheet" href="/motion.css"/>
 <link rel="stylesheet" href="/layout.css"/>
 <script>(function(d){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=d.documentElement.classList;c.add('m-pre');if(sessionStorage.getItem('m-wipe'))c.add('m-enter');setTimeout(function(){c.remove('m-pre','m-enter')},2500)}catch(e){}})(document)</script>
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96"/>
 </head>
 <body>
 
@@ -275,8 +276,9 @@
   <a href="/contact.html">Get Free Quote →</a>
 </div>
 
-<div class="breadcrumb">
-  <a href="/index.html">Home</a><span>›</span>About Us
+<div class="breadcrumb" role="navigation" aria-label="Breadcrumb">
+  <a href="/">Home</a><span aria-hidden="true">›</span>
+  <span class="breadcrumb-current" aria-current="page">About Us</span>
 </div>
 
 <!-- HERO -->
@@ -454,6 +456,9 @@
   <a href="/contact.html" class="btn-white btn">Get My Free Quote →</a>
 </div>
 
+<div class="related-pages" role="navigation" aria-label="Related pages">
+  <a href="/service-areas.html">Southwest Missouri Service Areas</a>
+</div>
 <footer>
   <div class="footer-in">
     <div class="footer-top">
