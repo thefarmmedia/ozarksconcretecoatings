@@ -83,41 +83,49 @@
   from = "/about/"
   to = "/about.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/reviews/"
   to = "/reviews.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/residential/"
   to = "/residential.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/commercial/"
   to = "/commercial.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/churches-schools/"
   to = "/churches-schools.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/contact/"
   to = "/contact.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/color-pick/"
   to = "/colors.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/privacy-policy/"
   to = "/privacy.html"
   status = 301
+  force = true
 
 # Keep older WordPress discovery and placeholder URLs working.
 [[redirects]]
@@ -134,11 +142,13 @@
   from = "/warranty/"
   to = "/warranty.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/financing/"
   to = "/financing.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/"
