@@ -1,30 +1,67 @@
+# Primary production host after DNS cutover. Keep the former domains attached as aliases.
 [[redirects]]
-  from = "https://www.ozarkconcretecoatings.com/*"
-  to = "https://ozarkconcretecoatings.com/:splat"
+  from = "https://www.ozarksconcretecoatings.com/*"
+  to = "https://ozarksconcretecoatings.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
-  from = "http://www.ozarkconcretecoatings.com/*"
-  to = "https://ozarkconcretecoatings.com/:splat"
+  from = "http://www.ozarksconcretecoatings.com/*"
+  to = "https://ozarksconcretecoatings.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://ozarksconcretecoatings.com/*"
+  to = "https://ozarksconcretecoatings.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ozarkconcretecoatings.com/*"
+  to = "https://ozarksconcretecoatings.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
   from = "http://ozarkconcretecoatings.com/*"
-  to = "https://ozarkconcretecoatings.com/:splat"
+  to = "https://ozarksconcretecoatings.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
-  from = "https://www.ozarksconcrete.com/*"
-  to = "https://ozarkconcretecoatings.com/:splat"
+  from = "https://www.ozarkconcretecoatings.com/*"
+  to = "https://ozarksconcretecoatings.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.ozarkconcretecoatings.com/*"
+  to = "https://ozarksconcretecoatings.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://ozarksconcrete.com/*"
-  to = "https://ozarkconcretecoatings.com/:splat"
+  to = "https://ozarksconcretecoatings.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://ozarksconcrete.com/*"
+  to = "https://ozarksconcretecoatings.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.ozarksconcrete.com/*"
+  to = "https://ozarksconcretecoatings.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.ozarksconcrete.com/*"
+  to = "https://ozarksconcretecoatings.com/:splat"
   status = 301
   force = true
 
@@ -80,6 +117,27 @@
 [[redirects]]
   from = "/privacy-policy/"
   to = "/privacy.html"
+  status = 301
+
+# Keep older WordPress discovery and placeholder URLs working.
+[[redirects]]
+  from = "/wp-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+
+[[redirects]]
+  from = "/sitemap_index.xml"
+  to = "/sitemap.xml"
+  status = 301
+
+[[redirects]]
+  from = "/warranty/"
+  to = "/warranty.html"
+  status = 301
+
+[[redirects]]
+  from = "/financing/"
+  to = "/financing.html"
   status = 301
 
 [[redirects]]
