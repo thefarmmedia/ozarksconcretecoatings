@@ -357,9 +357,11 @@ nav{background:rgba(0,0,0,.97);border-bottom:1.5px solid var(--red);padding:0 36
 .bc-lnk:hover{gap:9px}
 
 /* ESTIMATE AND CONTACT */
-.estimate-grid{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(28px,6vw,88px);align-items:start}
+.estimate-grid{max-width:720px;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,44px)}
 .estimate-grid .quote-calculator{width:100%}
-.estimate-intro .sec-body{max-width:42ch}
+.estimate-intro{text-align:center}
+.estimate-intro .sec-eyebrow{justify-content:center}
+.estimate-intro .sec-body{max-width:42ch;margin-inline:auto}
 .contact-g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .ci-block{display:flex;flex-direction:column;gap:18px;margin-top:20px}
 .ci-item{display:flex;gap:13px;align-items:flex-start}
@@ -543,7 +545,6 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
   nav{padding:0 18px}
   .nav-links,.topbar{display:none}
   .hamburger{display:flex}
-  .estimate-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:768px){
   .why-grid{gap:28px}
