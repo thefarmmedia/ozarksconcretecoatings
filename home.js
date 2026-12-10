@@ -52,28 +52,4 @@ window.addEventListener('message', event => {
   if (action === 'setMinHeight') quoteForm.style.minHeight = height + 'px';
 });
 
-let calculatorLoading;
-
-function loadCalculator() {
-  if (calculatorLoading) return;
-  const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/quote-calculator.css';
-  stylesheet.addEventListener('load', () => {
-    import('/quote-calculator.js').catch(() => { calculatorLoading = false; });
-  }, {once: true});
-  stylesheet.addEventListener('error', () => { calculatorLoading = false; }, {once: true});
-  document.head.append(stylesheet);
-  calculatorLoading = true;
-}
-
-document.addEventListener('click', event => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = event.target.closest('a');
-  if (!link) return;
-  const href = link.getAttribute('href');
-  if (href === '#calcSection') loadCalculator();
-});
-
-if (location.hash === '#calcSection') loadCalculator();
 for (const year of document.querySelectorAll('.cur-yr')) year.textContent = new Date().getFullYear();
