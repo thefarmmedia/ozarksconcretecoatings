@@ -278,8 +278,11 @@ nav{background:rgba(0,0,0,.97);border-bottom:1.5px solid var(--red);padding:0 36
 .wi-t{font-family:var(--font-c);font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
 .wi-d{font-size:13px;color:var(--muted-lt);line-height:1.65}
 .why-vis{border-radius:6px;overflow:hidden;border:1px solid var(--border);position:relative}
-.why-vis img{width:100%;display:block;transition:transform .8s ease}
-.why-vis:hover img{transform:scale(1.03)}
+.why-vis img{width:100%;height:auto}
+@media(min-width:1101px) and (hover:hover){
+  .why-vis img{transition:transform .8s ease}
+  .why-vis:hover img{transform:scale(1.03)}
+}
 .why-badge{position:absolute;bottom:16px;left:16px;background:var(--red);border-radius:4px;padding:9px 14px;font-family:var(--font-c);font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
 
 /* GALLERY */
@@ -526,7 +529,8 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
   .sec-split,.testi-top,.wi,.ci-item{align-items:center;flex-direction:column}
   .cta-actions{align-items:center;margin:0 auto;flex-wrap:wrap;min-width:0}
   .cta-band-inner,.svc-overlay{text-align:center}
-  .why-badge,.ba-lbl{left:50%;transform:translateX(-50%)}
+  .why-badge{position:static;border-radius:0;text-align:center}
+  .ba-lbl{left:50%;transform:translateX(-50%)}
   .showcase-panel,.fl-links{align-items:center}
   .showcase-cta{align-self:center}
   .fl-links a,.footer-bot{justify-content:center}
@@ -538,6 +542,7 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
   .hamburger{display:flex}
 }
 @media(max-width:768px){
+  .why-grid{gap:28px}
   .cta-actions{width:100%;flex-direction:column}
   .stats-in{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0}
   .stats-in > .st{flex:0 0 33.333%;border-right:0}
@@ -859,10 +864,10 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
         </ul>
       </div>
       <div class="rev">
-        <div class="why-vis">
+        <figure class="why-vis">
           <img src="/home-images/hero-bg.webp" width="1448" height="1086" alt="Premium epoxy floor — Lamborghini showroom — Ozarks Concrete Coatings Springfield MO" loading="lazy" decoding="async"/>
-          <div class="why-badge">🏆 Trusted by Springfield's Premier Sports Cars</div>
-        </div>
+          <figcaption class="why-badge">🏆 Trusted by Springfield's Premier Sports Cars</figcaption>
+        </figure>
       </div>
     </div>
   </div>
