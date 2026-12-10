@@ -53,3 +53,14 @@
   .prose p,.prose h2,.prose h3{margin-left:0;margin-right:0}
   .hform-head{text-align:center}
 }
+
+/* Site credit */
+.site-credit { margin: 16px auto 0; text-align: center; }
+.site-credit a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 32px; color: #d4d4d4; font-size: 13px; line-height: 1.4;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.site-credit a:hover { color: #fff; }
+.site-credit a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.site-credit img { display: block; width: 24px; height: 24px; }
