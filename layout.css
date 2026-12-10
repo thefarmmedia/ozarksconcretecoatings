@@ -64,3 +64,7 @@
 .site-credit a:hover { color: #fff; }
 .site-credit a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .site-credit img { display: block; width: 24px; height: 24px; }
+
+/* Temporary pages for sections still in preparation. */
+.coming-soon { min-height: 55vh; display: grid; align-content: center; justify-items: center; text-align: center; }
+.coming-soon-note { max-width: 46ch; margin: 16px auto 24px; color: var(--gray-light, #bbb); font-size: 16px; }
