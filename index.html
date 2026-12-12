@@ -581,9 +581,10 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="/quote-calculator.css"/>
+<link rel="stylesheet" href="/motion.css" media="(prefers-reduced-motion: no-preference)"/>
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96"/>
 </head>
-<body>
+<body data-home-motion>
 
 <!-- TOP BAR -->
 <div class="topbar">
@@ -874,7 +875,7 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
 </section>
 
 <!-- PRICE CALCULATOR -->
-<section class="sec sec-dk" id="calcSection" aria-labelledby="home-calculator-title">
+<section class="sec sec-dk" id="calcSection" data-no-motion aria-labelledby="home-calculator-title">
   <div class="inner estimate-grid">
     <div class="estimate-intro">
       <div class="sec-eyebrow">Instant Price Calculator</div>
@@ -1253,5 +1254,8 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
 
 <script src="/quote-calculator.js" defer></script>
 <script type="module" src="/home.min.js"></script>
+<script src="/vendor/gsap.min.js" defer></script>
+<script src="/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/motion.js" defer></script>
 </body>
 </html>

@@ -18,12 +18,13 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var isSmall = window.innerWidth < 768;
+  var homeMotion = document.body.hasAttribute('data-home-motion');
   var entering = root.classList.contains('m-enter');
   try { sessionStorage.removeItem('m-wipe'); } catch (e) {}
 
   /* ── SMOOTH SCROLL ───────────────────────────────────── */
   var lenis = null;
-  if (window.Lenis) {
+  if (!homeMotion && window.Lenis) {
     lenis = new Lenis({
       duration: 1.1, smoothWheel: true, wheelMultiplier: 0.95,
       prevent: function (node) { return !!(node.closest && node.closest('.lightbox,.nav-drop-menu,.mob-menu,[data-lenis-prevent]')); }
@@ -68,54 +69,57 @@
   function calm(t) { gsap.set(t, { transition: 'none' }); return t; }
 
   /* ── PAGE WIPE TRANSITIONS ───────────────────────────── */
-  var wipe = document.createElement('div');
-  wipe.className = 'm-wipe';
-  wipe.setAttribute('aria-hidden', 'true');
-  wipe.innerHTML = '<div class="m-wipe-mark">Ozarks <span>Concrete</span> Coatings</div>';
-  document.body.appendChild(wipe);
-  var mark = wipe.firstChild;
+  // Keep the homepage quote form visible when entering or leaving the page.
+  if (!homeMotion) {
+    var wipe = document.createElement('div');
+    wipe.className = 'm-wipe';
+    wipe.setAttribute('aria-hidden', 'true');
+    wipe.innerHTML = '<div class="m-wipe-mark">Ozarks <span>Concrete</span> Coatings</div>';
+    document.body.appendChild(wipe);
+    var mark = wipe.firstChild;
 
-  if (entering) {
-    gsap.set(wipe, { yPercent: 0 });
-    root.classList.remove('m-enter');
-    gsap.timeline()
-      .to(mark, { y: -40, opacity: 0, duration: 0.35, ease: 'power2.in' }, 0.05)
-      .to(wipe, { yPercent: -100, duration: 0.75, ease: 'expo.inOut' }, 0.1)
-      .set(wipe, { yPercent: 100 }).set(mark, { y: 0, opacity: 1 });
-  }
-
-  function leaveTo(href) {
-    try { sessionStorage.setItem('m-wipe', '1'); } catch (e) {}
-    gsap.timeline({ onComplete: function () { window.location.href = href; } })
-      .fromTo(wipe, { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: 'expo.inOut' })
-      .fromTo(mark, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' }, 0.22);
-  }
-
-  document.addEventListener('click', function (ev) {
-    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    var a = ev.target.closest && ev.target.closest('a[href]');
-    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
-    var raw = a.getAttribute('href');
-    if (!raw || /^(tel:|mailto:|sms:|javascript:)/i.test(raw)) return;
-    if (raw.charAt(0) === '#') {
-      var tg = null; try { tg = raw.length > 1 && document.querySelector(raw); } catch (e) {}
-      if (tg && lenis) { ev.preventDefault(); lenis.scrollTo(tg, { offset: -90, duration: 1.4 }); }
-      return;
+    if (entering) {
+      gsap.set(wipe, { yPercent: 0 });
+      root.classList.remove('m-enter');
+      gsap.timeline()
+        .to(mark, { y: -40, opacity: 0, duration: 0.35, ease: 'power2.in' }, 0.05)
+        .to(wipe, { yPercent: -100, duration: 0.75, ease: 'expo.inOut' }, 0.1)
+        .set(wipe, { yPercent: 100 }).set(mark, { y: 0, opacity: 1 });
     }
-    var url = new URL(a.href, location.href);
-    if (url.origin !== location.origin) return;
-    // same-page anchor → glide there
-    if (url.pathname === location.pathname && url.hash) {
-      var t = null; try { t = document.querySelector(url.hash); } catch (e) {}
-      if (t && lenis) { ev.preventDefault(); lenis.scrollTo(t, { offset: -90, duration: 1.4 }); }
-      return;
+
+    function leaveTo(href) {
+      try { sessionStorage.setItem('m-wipe', '1'); } catch (e) {}
+      gsap.timeline({ onComplete: function () { window.location.href = href; } })
+        .fromTo(wipe, { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: 'expo.inOut' })
+        .fromTo(mark, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' }, 0.22);
     }
-    ev.preventDefault();
-    leaveTo(a.href);
-  });
-  window.addEventListener('pageshow', function (e) {
-    if (e.persisted) gsap.to(wipe, { yPercent: -100, duration: 0.6, ease: 'expo.inOut', onComplete: function () { gsap.set(wipe, { yPercent: 100 }); } });
-  });
+
+    document.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var a = ev.target.closest && ev.target.closest('a[href]');
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+      var raw = a.getAttribute('href');
+      if (!raw || /^(tel:|mailto:|sms:|javascript:)/i.test(raw)) return;
+      if (raw.charAt(0) === '#') {
+        var tg = null; try { tg = raw.length > 1 && document.querySelector(raw); } catch (e) {}
+        if (tg && lenis) { ev.preventDefault(); lenis.scrollTo(tg, { offset: -90, duration: 1.4 }); }
+        return;
+      }
+      var url = new URL(a.href, location.href);
+      if (url.origin !== location.origin) return;
+      // same-page anchor → glide there
+      if (url.pathname === location.pathname && url.hash) {
+        var t = null; try { t = document.querySelector(url.hash); } catch (e) {}
+        if (t && lenis) { ev.preventDefault(); lenis.scrollTo(t, { offset: -90, duration: 1.4 }); }
+        return;
+      }
+      ev.preventDefault();
+      leaveTo(a.href);
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) gsap.to(wipe, { yPercent: -100, duration: 0.6, ease: 'expo.inOut', onComplete: function () { gsap.set(wipe, { yPercent: 100 }); } });
+    });
+  }
 
   /* ── SCROLL PROGRESS + NAV BEHAVIOUR ─────────────────── */
   var bar = document.createElement('div'); bar.className = 'm-progress'; document.body.appendChild(bar);
@@ -182,8 +186,12 @@
         .from($$('.m-c', h1), { yPercent: 120, rotateX: -100, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.022 }, 0.28)
         .fromTo($('.hero-sub', hero), { clipPath: 'inset(0% 100% 0% 0%)', x: -20 }, { clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 1, ease: 'expo.out', clearProps: 'clipPath,transform' }, 0.85)
         .from($$('.hero-trust .tp', hero), { y: 26, opacity: 0, scale: 0.85, stagger: 0.07, duration: 0.7, ease: 'back.out(1.9)' }, 0.95)
-        .from(btns, { y: 30, opacity: 0, stagger: 0.07, duration: 0.8, ease: 'expo.out', clearProps: 'transform,opacity,transition' }, 1.05)
-        .from($('.hform', hero), { x: 90, rotateY: -16, opacity: 0, transformPerspective: 1400, duration: 1.3, ease: 'expo.out', clearProps: 'transform' }, 0.55);
+        .from(btns, { y: 30, opacity: 0, stagger: 0.07, duration: 0.8, ease: 'expo.out', clearProps: 'transform,opacity,transition' }, 1.05);
+
+      var heroForm = $('.hform', hero);
+      if (!homeMotion && heroForm) {
+        tl.from(heroForm, { x: 90, rotateY: -16, opacity: 0, transformPerspective: 1400, duration: 1.3, ease: 'expo.out', clearProps: 'transform' }, 0.55);
+      }
 
       // the red word keeps a slow heartbeat glow
       var red = $('.r', h1);
@@ -211,7 +219,7 @@
 
   /* ── HEADINGS: words rise out of a mask ──────────────── */
   $$('.sec-title, .cta-title, .sp-title, .gs-title, section h2').forEach(function (el) {
-    if (el.closest('.hform, form, .lightbox, footer, nav') || (hero && hero.contains(el))) return;
+    if (el.closest('.hform, form, .lightbox, footer, nav, [data-no-motion]') || (hero && hero.contains(el))) return;
     split(el, false);
     gsap.from($$('.m-wi', el), {
       yPercent: 118, rotate: 4, duration: 1.15, ease: 'expo.out', stagger: 0.055,
@@ -221,7 +229,7 @@
 
   /* eyebrows + red rules */
   $$('.sec-eyebrow, .sp-eyebrow, .cta-eyebrow, .sec-label').forEach(function (el) {
-    if (hero && hero.contains(el)) return;
+    if (el.closest('[data-no-motion]') || (hero && hero.contains(el))) return;
     gsap.from(el, { x: -26, opacity: 0, letterSpacing: '.5em', duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
   $$('.sec-rule, .pillar-bar').forEach(function (el) {
@@ -341,6 +349,7 @@
   /* ── HOVER: magnetic buttons + tilting cards (mouse only) ── */
   if (finePointer) {
     $$('.btn-red, .btn-outline, .btn-ghost, .btn-white, .btn-dark').forEach(function (b) {
+      if (b.closest('[data-no-motion]')) return;
       var qx = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'power3' }), qy = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'power3' });
       b.classList.add('m-mag');
       b.addEventListener('pointerenter', function () { b.style.transition = 'background .22s, border-color .22s, box-shadow .22s, color .22s'; });
