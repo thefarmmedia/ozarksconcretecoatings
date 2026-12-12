@@ -48,7 +48,10 @@ window.addEventListener('message', event => {
   const [action, value] = event.data.split(':');
   const height = Number(value);
   if (!Number.isInteger(height) || height < 1 || height > 10000) return;
-  if (action === 'setHeight') quoteForm.height = height;
+  if (action === 'setHeight') {
+    quoteForm.height = height;
+    quoteForm.style.setProperty('--quote-document-height', height + 'px');
+  }
   if (action === 'setMinHeight') quoteForm.style.minHeight = height + 'px';
 });
 
