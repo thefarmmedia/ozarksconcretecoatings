@@ -506,6 +506,12 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
 #quote-form,#calcSection,#main-content{scroll-margin-top:82px}
 .hform{text-align:center}
 .hform iframe{display:block;width:100%;border:0;background:#fff}
+@media(min-width:1101px){
+  .hero-inner{grid-template-columns:minmax(0,1fr) clamp(440px,38vw,500px);column-gap:clamp(40px,4vw,60px)}
+  #quote-form{padding:18px;border-radius:12px;scroll-margin-top:92px}
+  #quote-form .hform-head .sub{font:500 13px/1.4 var(--font-b);text-transform:none;letter-spacing:normal}
+  #quote-form iframe{border-radius:8px}
+}
 .svc-info,.svc-tag,.svc-name{display:block}
 .faq-list summary{list-style:none}
 .faq-list summary::-webkit-details-marker{display:none}
