@@ -183,7 +183,7 @@
       var btns = calm($$('.hero-ctas .btn', hero));
       tl.from($('.hero-badge', hero), { y: -36, opacity: 0, duration: 0.8, ease: 'back.out(2.2)' }, 0.1)
         .from($('.hero-logo', hero), { y: 34, opacity: 0, scale: 0.92, duration: 0.9, ease: 'expo.out' }, 0.18)
-        .from($$('.m-c', h1), { yPercent: 120, rotateX: -100, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.022 }, 0.28)
+        .from($$('.m-c', h1), { yPercent: 120, rotateX: -100, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: { amount: 0.8 } }, 0.28)
         .fromTo($('.hero-sub', hero), { clipPath: 'inset(0% 100% 0% 0%)', x: -20 }, { clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 1, ease: 'expo.out', clearProps: 'clipPath,transform' }, 0.85)
         .from($$('.hero-trust .tp', hero), { y: 26, opacity: 0, scale: 0.85, stagger: 0.07, duration: 0.7, ease: 'back.out(1.9)' }, 0.95)
         .from(btns, { y: 30, opacity: 0, stagger: 0.07, duration: 0.8, ease: 'expo.out', clearProps: 'transform,opacity,transition' }, 1.05);

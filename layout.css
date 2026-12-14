@@ -141,3 +141,23 @@
   .hero-ctas { flex-direction: column; align-items: center; }
   .hero-ctas > .btn, .cta-actions > .btn { width: min(100%, 290px); justify-content: center; }
 }
+
+.customer-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin-bottom: 16px;
+  font: 700 16px/1.4 var(--font-c);
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.customer-rating span {
+  color: #ffc107;
+  letter-spacing: 1px;
+}
+.customer-rating:hover { color: #edeae5; }
+@media (max-width: 400px) {
+  .customer-rating { font-size: 14px; gap: 6px; }
+}

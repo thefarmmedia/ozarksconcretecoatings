@@ -56,3 +56,11 @@ window.addEventListener('message', event => {
 });
 
 for (const year of document.querySelectorAll('.cur-yr')) year.textContent = new Date().getFullYear();
+
+// Keep the mobile action bar clear of the form while a visitor fills it out.
+const mobileBar = document.querySelector('.sticky-mob');
+if (mobileBar && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    mobileBar.hidden = entry.isIntersecting;
+  }, { rootMargin: '0px 0px -260px 0px' }).observe(document.querySelector('#quote-form'));
+}
