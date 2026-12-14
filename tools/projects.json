@@ -1,0 +1,115 @@
+{
+  "colors": {
+    "charcoal": {
+      "label": "Charcoal flake",
+      "title": "Charcoal Garage Floor Flake | Installed Springfield Example",
+      "description": "Look at a charcoal flake floor in a Springfield two-car garage. Compare how the gray mix reads in sunlight and shade before choosing a sample.",
+      "body": "From the street, a charcoal mix can look like a single gray surface. Up close, lighter chips make the darker pieces stand out. The garage below shows both the shade under the doors and the brighter strip of concrete at the entrance.",
+      "advice": "Set a sample beside the wall trim, then move it to the threshold. Compare both views before choosing the balance of black, white and gray. Charcoal describes the look of this installation. Ask the crew to match a current blend."
+    },
+    "domino": {
+      "label": "Domino flake",
+      "title": "Domino Flake Floor in a Nixa Basement | Ozarks Concrete Coatings",
+      "description": "See Domino flake across a finished Nixa basement gym and compare the pattern with a small sample before choosing a blend for your own floor.",
+      "body": "Domino combines dark and light chips. The pattern looks much finer when you see it from across a room. In this Nixa basement, the speckled floor sits against neutral walls and white trim.",
+      "advice": "Try the Domino sample under your basement lights. Compare it with a piece of your baseboard or a gym mat. If the contrast is too strong, look at a gray blend alongside it.",
+      "swatch": "epoxy-flake-color-option-20.jpg"
+    }
+  },
+  "projects": [
+    {
+      "slug": "springfield-charcoal-garage",
+      "title": "Charcoal Flake Garage Floor in Springfield, MO",
+      "city": "Springfield",
+      "state": "MO",
+      "cityPage": "springfield-mo",
+      "service": "Epoxy garage floors",
+      "servicePage": "garage-floors",
+      "also": [
+        "residential"
+      ],
+      "color": "charcoal",
+      "description": "See a finished two-car garage in Springfield, Missouri, with charcoal flake from the back wall to the door. Compare the floor in daylight and shade.",
+      "body": "The open doors cast a sharp line of light across this two-car garage. The portion nearest the driveway looks pale in direct sun. Farther inside, the same charcoal mix picks up the darker tones of the room.",
+      "detail": "The floor meets a raised edge along the side wall. When planning a similar garage, decide whether you want the edge finished to match and where the coating should stop at the door seal.",
+      "photos": [
+        [
+          "home-images/charcoal-flake-garage-floor-springfield-mo-1.webp",
+          "Sunlight crossing the entrance of a two-car garage with a charcoal flake floor"
+        ]
+      ]
+    },
+    {
+      "slug": "nixa-basement-gym",
+      "title": "Domino Flake Basement Gym in Nixa, MO",
+      "city": "Nixa",
+      "state": "MO",
+      "cityPage": "nixa-mo",
+      "service": "Basement floor coatings",
+      "servicePage": "basement-floors",
+      "also": [
+        "residential"
+      ],
+      "color": "domino",
+      "description": "See how OCC finished a Nixa basement gym with Domino flake. View the floor at room scale and compare the blend with other basement finishes.",
+      "body": "A wide expanse of Domino flake runs across this basement gym. White door casings and the low wall trim pick up the lighter chips. The darker pieces are easiest to see near the camera.",
+      "detail": "The room has smaller windows than a garage. If your lower level gets similar light, check the sample under your ceiling fixtures. Show the installer where equipment and mats will sit and point out any past moisture before prep.",
+      "photos": [
+        [
+          "home-images/basement-mancave-floor-coating-springfield-mo-2.webp",
+          "Low view across the gray, black and white Domino floor toward the doors of the Nixa basement gym"
+        ]
+      ]
+    },
+    {
+      "slug": "springfield-showroom",
+      "title": "Premier Sports Cars Showroom Floor in Springfield, MO",
+      "city": "Springfield",
+      "state": "MO",
+      "cityPage": "springfield-mo",
+      "service": "Commercial flooring",
+      "servicePage": "commercial",
+      "colorLabel": "Full flake with a polyaspartic finish",
+      "description": "View the finished Premier Sports Cars showroom in Springfield, Missouri. See how a light full-flake floor looks under vehicles and showroom lights.",
+      "body": "OCC installed a full-flake polyaspartic floor at Premier Sports Cars in Springfield. The light floor carries across the vehicle display area, with darker chips visible between the tires and the edge of the bay.",
+      "detail": "The two views show the same floor from behind a vehicle and from the side. For an active showroom, decide where to move vehicles during prep and confirm when the coating can take tire traffic before arranging deliveries.",
+      "photos": [
+        [
+          "home-images/commercial-floor-coating-springfield-mo-42.webp",
+          "White Lamborghini on the light flake floor at Premier Sports Cars"
+        ],
+        [
+          "home-images/hero-bg.webp",
+          "Rear view of a showroom vehicle and the coated floor under overhead strip lights"
+        ]
+      ]
+    },
+    {
+      "slug": "purdy-fire-district",
+      "title": "Purdy Fire Protection District Floor in Purdy, MO",
+      "city": "Purdy",
+      "state": "MO",
+      "cityPage": "service-areas",
+      "service": "Commercial flooring",
+      "servicePage": "commercial",
+      "colorLabel": "Red, black and white flake",
+      "description": "Explore a red, black and white commercial flake floor at the Purdy Fire Protection District, including the inlaid department emblem and close-up detail.",
+      "body": "The Purdy Fire Protection District emblem sits in the middle of a red flake floor. From the doorway the surface reads as red. The detail photo shows the black and white pieces mixed throughout.",
+      "detail": "For a logo installation, bring a clear copy of the artwork and mark the main entrance on a floor plan. Check its orientation from that doorway and allow room for the emblem before deciding where furniture belongs.",
+      "photos": [
+        [
+          "purdy-fire-protection-district-custom-logo-floor.webp",
+          "Purdy Fire Protection District emblem set into a red flake floor"
+        ],
+        [
+          "red-black-white-flake-floor-closeup-purdy-mo.webp",
+          "Close view of red, white and black chips on the fire district floor"
+        ],
+        [
+          "purdy-fire-district-commercial-floor-overview.webp",
+          "Finished commercial floor extending into the adjoining room in Purdy"
+        ]
+      ]
+    }
+  ]
+}

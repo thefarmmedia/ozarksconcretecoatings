@@ -4,11 +4,16 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>About Ozarks Concrete Coatings | Based in Nixa, MO</title>
+  <meta property="og:title" content="About Ozarks Concrete Coatings | Based in Nixa, MO"/>
+  <meta property="og:description" content="Founded in 2020, Ozarks Concrete Coatings has completed over 1,000 local projects. Meet the Nixa, MO team serving Springfield and Southwest Missouri."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://ozarksconcretecoatings.com/about.html"/>
+  <meta property="og:image" content="https://ozarksconcretecoatings.com/epoxy-garage-floor-springfield-mo-1.jpg"/>
   <meta name="description" content="Founded in 2020, Ozarks Concrete Coatings has completed over 1,000 local projects. Meet the Nixa, MO team serving Springfield and Southwest Missouri."/>
   <link rel="canonical" href="https://ozarksconcretecoatings.com/about.html"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+
+
   <style>
     :root{--red:#cc202f;--red-dark:#a01824;--red-glow:rgba(204,32,47,.15);--black:#000;--bg:#090909;--bg2:#111;--bg3:#181818;--bg4:#222;--border:rgba(255,255,255,.07);--gray:#888;--gray-light:#bbb;--white:#fff;--font-d:'Bebas Neue',sans-serif;--font-c:'Barlow Condensed',sans-serif;--font-b:'Barlow',sans-serif;}
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -167,7 +172,7 @@
       .footer-bot{flex-direction:column;text-align:center}
       .ph-inner{padding:50px 20px}
     }
-  
+
 /* NAV DROPDOWNS */
 .nav-links{gap:12px!important}
 .nav-links a{white-space:nowrap}
@@ -221,6 +226,10 @@
   }
 }
 </script>
+<link rel="preload" as="font" href="/home-fonts/bebas-neue-latin-400-normal.woff2" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/interior.css"/>
+<script type="module" src="/interior.js"></script>
+<noscript><style>.rev,.stagger>*{opacity:1!important;transform:none!important}.fi .fa,.faq-a,[onclick^="toggleFaq"]+div{height:auto!important;max-height:none!important;display:block!important}@media(max-width:1100px){.mob-menu{position:static!important;display:flex!important;max-height:none!important;flex-flow:row wrap;gap:0 16px}.hamburger{display:none!important}}</style></noscript>
 </head>
 <body>
 
@@ -234,7 +243,7 @@
 </div>
 
 <nav>
-  <a href="/" class="nav-logo"><img src="Logo_with_number.png" alt="Ozarks Concrete Coatings"/></a>
+  <a href="/" class="nav-logo"><img width="328" height="142" src="/home-images/Logo_with_number.webp" alt="Ozarks Concrete Coatings"/></a>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
     <li><a href="/about.html">About</a></li>
@@ -281,9 +290,9 @@
     <li><a href="/reviews.html">Reviews</a></li>
     <li><a href="/contact.html" class="nav-cta">Free Quote</a></li>
   </ul>
-  <div class="hamburger" id="hbtn"><span></span><span></span><span></span></div>
+  <button type="button" class="hamburger" id="hbtn" aria-label="Menu" aria-controls="mmenu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
-<div class="mob-menu" id="mmenu">
+<div class="mob-menu" id="mmenu" role="navigation" aria-label="Mobile navigation">
   <a href="/">Home</a>
   <a href="/about.html">About</a>
   <a href="/residential.html">Residential</a>
@@ -305,6 +314,7 @@
   <a href="/contact.html">Get Free Quote →</a>
 </div>
 
+<main>
 <div class="breadcrumb" role="navigation" aria-label="Breadcrumb">
   <a href="/">Home</a><span aria-hidden="true">›</span>
   <span class="breadcrumb-current" aria-current="page">About Us</span>
@@ -313,11 +323,11 @@
 <!-- HERO -->
 <section class="page-hero">
   <div class="ph-bg">
-    <img src="epoxy-garage-floor-springfield-mo-1.jpg" alt="Ozarks Concrete Coatings team Springfield MO"/>
+    <img width="900" height="675" src="epoxy-garage-floor-springfield-mo-1.jpg" alt="Ozarks Concrete Coatings team Springfield MO"/>
   </div>
   <div class="ph-inner">
     <span class="sec-label">Who We Are</span>
-    <h1 class="ph-h1">Southwest Missouri’s <span class="r">Trusted Leader</span> in Concrete Coatings</h1>
+    <h1 id="team" class="ph-h1">Southwest Missouri’s <span class="r">Trusted Leader</span> in Concrete Coatings</h1>
     <p class="ph-sub">Based in Nixa, MO · Founded in 2020 · 1,000+ local projects</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
       <a href="/contact.html" class="btn btn-red">Get Free Quote →</a>
@@ -330,7 +340,7 @@
 <div class="stats-strip">
   <div class="stats-in">
     <div class="st"><div class="st-n">1,000+</div><div class="st-l">Local Projects Completed</div></div>
-    <div class="st"><div class="st-n">∞</div><div class="st-l">Lifetime Warranty</div></div>
+    <div class="st"><div class="st-n">✓</div><div class="st-l">Written Warranty</div></div>
     <div class="st"><div class="st-n">75mi</div><div class="st-l">Service Radius</div></div>
     <div class="st"><div class="st-n">5★</div><div class="st-l">Rated on Google</div></div>
   </div>
@@ -349,22 +359,22 @@
           <p>As we enter our seventh year, our Nixa team has completed more than 1,000 local projects, from residential garages and basements to shops and showrooms.</p>
           <p>We've watched too many homeowners get burned by cheap epoxy jobs that peel within a year. Floors installed by companies who skip the prep, use inferior materials, and disappear when problems arise. We built Ozarks Concrete Coatings specifically to be the alternative to that — a company you can actually trust.</p>
           <h3>Why We're Different</h3>
-          <p>Every install starts with full diamond grinding — the step most cheap installers skip. We use professional-grade polyaspartic/polyurea hybrid coatings, not the water-based epoxy from a box. And every single project is backed by our written lifetime warranty, because we stand behind our work long after the truck leaves your driveway.</p>
+          <p>Every install starts with full diamond grinding — the step most cheap installers skip. We use professional-grade polyaspartic/polyurea hybrid coatings, not the water-based epoxy from a box. And every single project is backed by our written limited warranty, because we stand behind our work long after the truck leaves your driveway.</p>
           <p>We serve a 75-mile service area — from Joplin to Lebanon, Branson to Bolivar — and we bring the same level of care to every job regardless of size.</p>
           <p>We're a locally owned, family-operated business, born and raised right here in Southwest Missouri. With deep roots in this community, we take pride in transforming homes and businesses with high-quality epoxy flooring. Our commitment to craftsmanship, durability, and customer satisfaction sets us apart. When you choose us, you're not just getting a beautiful, long-lasting floor — you're supporting a small, family-run business that truly cares about its neighbors. Thank you for trusting us to bring your vision to life!</p>
         </div>
       </div>
       <div class="rev">
         <div class="story-img">
-          <img src="epoxy-garage-floor-springfield-mo-4.jpg" alt="Ozarks Concrete Coatings completed garage floor Springfield Missouri"/>
+          <img width="900" height="675" src="epoxy-garage-floor-springfield-mo-4.jpg" alt="Ozarks Concrete Coatings completed garage floor Springfield Missouri"/>
           <div class="story-badge">5.0 on Google · 199 reviews</div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
           <div class="story-img">
-            <img src="diamond-grinding-garage-floor-springfield-mo.jpg" alt="OCC crew diamond grinding floor Springfield MO" style="height:180px;object-fit:cover;width:100%"/>
+            <img width="1000" height="750" src="diamond-grinding-garage-floor-springfield-mo.jpg" alt="OCC crew diamond grinding floor Springfield MO" style="height:180px;object-fit:cover;width:100%"/>
           </div>
           <div class="story-img">
-            <img src="epoxy-garage-floor-springfield-mo-8.jpg" alt="Completed epoxy floor coating Southwest Missouri" style="height:180px;object-fit:cover;width:100%"/>
+            <img width="900" height="675" src="epoxy-garage-floor-springfield-mo-8.jpg" alt="Completed epoxy floor coating Southwest Missouri" style="height:180px;object-fit:cover;width:100%"/>
           </div>
         </div>
       </div>
@@ -397,7 +407,7 @@
         <span class="val-icon">🛡️</span>
         <div class="val-bar"></div>
         <div class="val-title">We Stand Behind Our Work</div>
-        <p class="val-desc">Our lifetime warranty isn't a marketing gimmick — it's our commitment. We use products we're confident in and install them the right way, because we fully expect to honor that warranty.</p>
+        <p class="val-desc">Our limited warranty isn't a marketing gimmick — it's our commitment. We use products we're confident in and install them the right way, because we fully expect to honor that warranty.</p>
       </div>
     </div>
   </div>
@@ -414,7 +424,7 @@
         <ul class="diff-list">
           <li class="di"><div class="di-ic">🔬</div><div><div class="di-t">Diamond Grinding Standard</div><p class="di-d">We grind every floor. Most competitors use acid etching or nothing at all. This single step is why our floors last a lifetime and theirs don't.</p></div></li>
           <li class="di"><div class="di-ic">💪</div><div><div class="di-t">Epoxy-Polyurea Hybrid — Not Cheap Epoxy</div><p class="di-d">We use a professional-grade epoxy-polyaspartic/polyurea hybrid basecoat — the best of both worlds, UV stable, and hot-tire resistant. Not the stuff you find in a box at the hardware store.</p></div></li>
-          <li class="di"><div class="di-ic">📋</div><div><div class="di-t">Written Lifetime Warranty</div><p class="di-d">Every project comes with a written warranty covering peeling and delamination — for as long as you own your home on qualifying residential installs. We put it in writing because we mean it.</p></div></li>
+          <li class="di"><div class="di-ic">📋</div><div><div class="di-t">Written limited warranty</div><p class="di-d">Every project comes with a written warranty covering peeling and delamination — for as long as you own your home on qualifying residential installs. We put it in writing because we mean it.</p></div></li>
           <li class="di"><div class="di-ic">📍</div><div><div class="di-t">Local &amp; Owner-Operated</div><p class="di-d">When you call us, you talk to the people who will actually show up and do the work. No franchises, no subcontractors, no runaround.</p></div></li>
           <li class="di"><div class="di-ic">⚡</div><div><div class="di-t">Done in One Day</div><p class="di-d">Most installations are complete in a single day. Drive on your floor within 24 hours. We respect your time and your life.</p></div></li>
         </ul>
@@ -422,14 +432,14 @@
       <div class="rev">
         <div style="display:flex;flex-direction:column;gap:14px">
           <div style="border-radius:10px;overflow:hidden;border:1px solid var(--border)">
-            <img src="epoxy-garage-floor-springfield-mo-12.jpg" alt="Ozarks Concrete Coatings completed install Springfield MO" style="width:100%;display:block"/>
+            <img width="900" height="675" src="epoxy-garage-floor-springfield-mo-12.jpg" alt="Ozarks Concrete Coatings completed install Springfield MO" style="width:100%;display:block"/>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <div style="border-radius:8px;overflow:hidden;border:1px solid var(--border)">
-              <img src="commercial-floor-coating-springfield-mo-1.jpg" alt="Commercial floor coating Springfield Missouri" style="width:100%;height:160px;object-fit:cover;display:block"/>
+              <img width="900" height="675" src="commercial-floor-coating-springfield-mo-1.jpg" alt="Commercial floor coating Springfield Missouri" style="width:100%;height:160px;object-fit:cover;display:block"/>
             </div>
             <div style="border-radius:8px;overflow:hidden;border:1px solid var(--border)">
-              <img src="metallic-epoxy-floor-springfield-mo-1.jpg" alt="Metallic epoxy floor Springfield MO" style="width:100%;height:160px;object-fit:cover;display:block"/>
+              <img width="900" height="675" src="metallic-epoxy-floor-springfield-mo-1.jpg" alt="Metallic epoxy floor Springfield MO" style="width:100%;height:160px;object-fit:cover;display:block"/>
             </div>
           </div>
         </div>
@@ -450,12 +460,12 @@
       <a href="/gallery.html" class="btn btn-outline">Full Gallery →</a>
     </div>
     <div class="process-photos rev">
-      <div class="pp-item"><img src="diamond-grinding-garage-floor-springfield-mo.jpg" alt="Diamond grinding floor prep Nixa MO — Ozarks Concrete Coatings"/><div class="pp-label">Step 1 — Diamond Grinding</div></div>
-      <div class="pp-item"><img src="flake-broadcast-epoxy-garage-floor-missouri.jpg" alt="Floor prep surface grinding Ozark MO"/><div class="pp-label">Step 2 — Surface Prep</div></div>
-      <div class="pp-item"><img src="epoxy-garage-floor-springfield-mo-3.jpg" alt="Completed epoxy garage floor Springfield MO"/><div class="pp-label">Step 5 — Finished Floor</div></div>
-      <div class="pp-item"><img src="epoxy-garage-floor-springfield-mo-6.jpg" alt="Full flake garage floor coating Missouri"/><div class="pp-label">Garage Floor — SW Missouri</div></div>
-      <div class="pp-item"><img src="commercial-floor-coating-springfield-mo-3.jpg" alt="Commercial floor coating Springfield Missouri"/><div class="pp-label">Commercial Floor</div></div>
-      <div class="pp-item"><img src="metallic-epoxy-floor-springfield-mo-2.jpg" alt="Metallic epoxy floor coating Missouri"/><div class="pp-label">Metallic Floor</div></div>
+      <div class="pp-item"><img width="1000" height="750" src="diamond-grinding-garage-floor-springfield-mo.jpg" alt="Diamond grinding floor prep Nixa MO — Ozarks Concrete Coatings"/><div class="pp-label">Step 1 — Diamond Grinding</div></div>
+      <div class="pp-item"><img width="1000" height="750" src="flake-broadcast-epoxy-garage-floor-missouri.jpg" alt="Floor prep surface grinding Ozark MO"/><div class="pp-label">Step 2 — Surface Prep</div></div>
+      <div class="pp-item"><img width="900" height="675" src="epoxy-garage-floor-springfield-mo-3.jpg" alt="Completed epoxy garage floor Springfield MO"/><div class="pp-label">Step 5 — Finished Floor</div></div>
+      <div class="pp-item"><img width="900" height="675" src="epoxy-garage-floor-springfield-mo-6.jpg" alt="Full flake garage floor coating Missouri"/><div class="pp-label">Garage Floor — SW Missouri</div></div>
+      <div class="pp-item"><img width="900" height="675" src="commercial-floor-coating-springfield-mo-3.jpg" alt="Commercial floor coating Springfield Missouri"/><div class="pp-label">Commercial Floor</div></div>
+      <div class="pp-item"><img width="900" height="675" src="metallic-epoxy-floor-springfield-mo-2.jpg" alt="Metallic epoxy floor coating Missouri"/><div class="pp-label">Metallic Floor</div></div>
     </div>
   </div>
 </section>
@@ -488,18 +498,19 @@
 <div class="related-pages" role="navigation" aria-label="Related pages">
   <a href="/service-areas.html">Southwest Missouri Service Areas</a>
 </div>
+</main>
 <footer>
   <div class="footer-in">
     <div class="footer-top">
       <div class="fl">
-        <img src="Logo_with_number.png" alt="Ozarks Concrete Coatings"/>
+        <img width="328" height="142" src="/home-images/Logo_with_number.webp" alt="Ozarks Concrete Coatings"/>
         <p class="fl-tag">Southwest Missouri's premier polyaspartic &amp; epoxy floor coating contractor. Based in Nixa, MO. Serving Southwest Missouri.</p>
         <div class="fl-soc">
           <a href="https://www.facebook.com/ozarksconcretecoatings" class="fs-a" target="_blank">f</a>
           <a href="https://www.instagram.com/ozarksconcretecoatings/" class="fs-a" target="_blank">ig</a>
           <a href="https://www.tiktok.com/@ozarksconcretecoatings" class="fs-a" target="_blank">tt</a>
-          <a href="https://maps.app.goo.gl/nGC9TuSDfHgqtx8Y9" class="fs-a" target="_blank" rel="noopener" aria-label="Google Business Profile">G</a>
-          <a href="https://www.bbb.org/us/mo/nixa/profile/concrete/ozarks-concrete-coatings-llc-0734-1000032591" class="fs-a" target="_blank" rel="noopener" aria-label="BBB Accredited Business">bbb</a>
+          <a href="https://maps.app.goo.gl/Nr6sBYSpUYKFByTj7" class="fs-a" target="_blank" rel="noopener" aria-label="Google Business Profile">G</a>
+          <a href="https://www.bbb.org/us/mo/nixa/profile/concrete/ozarks-concrete-coatings-llc-0734-1000032591" class="fs-a" target="_blank" rel="noopener" aria-label="BBB business profile">bbb</a>
         </div>
       </div>
       <div>
