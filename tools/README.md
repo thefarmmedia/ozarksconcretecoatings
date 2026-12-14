@@ -8,3 +8,5 @@ Edit projects.json and run `python tools/publish.py` from the repository root wi
 - Set color to a verified entry in colors, or use colorLabel for a descriptive finish without a catalog match. A new guide needs a distinct description, practical advice and a real example. Use swatch only if confirmed.
 - Verify the service and city links, mobile layout, gallery, calculator, sitemap, response headers and canonical on the deployed site. For a removed page, plan a permanent equivalent route in legacy.json and remove the obsolete sitemap entry and file intentionally.
 - Project sources for this batch are the existing Springfield and Nixa homepage cards, Nixa gallery, Springfield showroom feature, commercial Purdy Fire Protection District gallery and installation photographs. Charcoal describes appearance and is not assigned a catalog SKU.
+
+Run `python tools/preview.py` to create small WebP candidates for new lazy-loaded root images. Keep the original source for larger screens and lightboxes. If replacing an existing photo, regenerate its preview by removing the old srcset and sizes attributes before running the script.
