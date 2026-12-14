@@ -172,10 +172,15 @@ nav{background:rgba(0,0,0,.97);border-bottom:1.5px solid var(--red);padding:0 36
 .hero-bg img{width:100%;height:100%;object-fit:cover}
 .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.78) 46%,rgba(0,0,0,.32)),linear-gradient(0deg,rgba(0,0,0,.45),transparent 50%)}
 .hero-inner{position:relative;z-index:1;margin:0 auto;width:100%;padding:70px 40px;display:grid;gap:60px;align-items:start}
-.hero-badge{display:inline-flex;align-items:center;gap:12px;font:700 17px/1.4 var(--font-c);color:#fff;margin-bottom:20px}
-.stars,.tc-stars{color:#ffc107;letter-spacing:2px}
-.review-count{padding-left:12px;border-left:1px solid #ffffff66;text-decoration:underline;text-underline-offset:4px}
-.hero-badge:hover .review-count{color:var(--red-text)}
+.hero-badge{display:inline-flex;align-items:center;gap:28px;margin-bottom:20px}
+.hero-rating{display:flex;align-items:center;gap:10px;color:#fff;text-align:left;font:600 15px/1.2 var(--font-b)}
+.hero-rating > svg{width:40px;height:40px;flex:none}
+.rating-copy{display:grid;gap:3px;white-space:nowrap}
+.rating-mark{display:flex;align-items:center;gap:6px;color:#ffc107;font:700 18px/1 var(--font-c)}
+.rating-stars{font-family:Arial,sans-serif;letter-spacing:2px}
+.hero-rating:is(:hover,:focus-visible) .rating-label{text-decoration:underline;text-underline-offset:3px}
+.hero-rating:focus-visible{outline:2px solid #fff;outline-offset:5px;border-radius:3px}
+.tc-stars{color:#ffc107;letter-spacing:2px}
 .hero-logo{margin-bottom:20px}
 .hero-logo img{height:80px;width:auto}
 .hero-h1,.sec-title{font-family:var(--font-d);font-weight:700;line-height:.92}
@@ -200,7 +205,11 @@ nav{background:rgba(0,0,0,.97);border-bottom:1.5px solid var(--red);padding:0 36
   .hero-bg::after{background:linear-gradient(180deg,#0009,#000c 35%,var(--bg) 70%)}
   .hero-h1{font-size:clamp(34px,10.5vw,66px)}
   .hero-lead{font-size:clamp(13px,3.6vw,18px);letter-spacing:.05em}
-  .hero-badge{font-size:15px;gap:8px}
+  .hero-badge{gap:clamp(12px,5vw,24px)}
+  .hero-rating{gap:7px;font-size:clamp(12px,3.4vw,14px)}
+  .hero-rating > svg{width:clamp(30px,9vw,38px);height:auto}
+  .rating-mark{font-size:clamp(15px,4.3vw,18px)}
+  .rating-stars{letter-spacing:1px}
   .hero-logo img{height:62px}
   .hero-trust{gap:9px 15px;margin-top:20px}
   .tp{font-size:12px}
@@ -700,11 +709,37 @@ footer{background:var(--black);border-top:1.5px solid var(--red);padding:54px 48
   <div class="hero-inner">
     <!-- LEFT -->
     <div>
-      <a class="hero-badge" href="#customer-reviews">
-        <span class="stars" aria-hidden="true">★★★★★</span>
-        <strong>5.0 on Google</strong>
-        <span class="review-count">199 reviews</span>
-      </a>
+      <div class="hero-badge">
+        <a class="hero-rating" href="#customer-reviews" aria-label="Google rating 5.0 out of 5 from 199 reviews">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="16" fill="#fff"/>
+            <g transform="translate(4 4) scale(.5)">
+              <path fill="#4285F4" d="M46.5 24.5c0-1.6-.14-3.14-.41-4.63H24v8.75h12.61a10.78 10.78 0 0 1-4.67 7.07v5.69h7.53C43.88 37.32 46.5 31.4 46.5 24.5z"/>
+              <path fill="#34A853" d="M24 47.5c6.3 0 11.59-2.09 15.47-6.12l-7.53-5.69c-2.09 1.4-4.76 2.23-7.94 2.23-6.06 0-11.19-4.09-13.03-9.59H3.19v5.86A23.49 23.49 0 0 0 24 47.5z"/>
+              <path fill="#FBBC05" d="M10.97 28.33a14.1 14.1 0 0 1 0-8.66v-5.86H3.19a23.5 23.5 0 0 0 0 20.38z"/>
+              <path fill="#EA4335" d="M24 10.08c3.43 0 6.5 1.18 8.92 3.48l6.67-6.67C35.54 3.01 30.27.5 24 .5A23.49 23.49 0 0 0 3.19 13.81l7.78 5.86c1.84-5.5 6.97-9.59 13.03-9.59z"/>
+            </g>
+          </svg>
+          <span class="rating-copy">
+            <span class="rating-mark rating-stars" aria-hidden="true">★★★★★</span>
+            <span class="rating-label">5.0 · 199 reviews</span>
+          </span>
+        </a>
+        <a class="hero-rating" href="https://www.facebook.com/ozarksconcretecoatings" target="_blank" rel="noopener" aria-label="Recommended on Facebook (opens in a new tab)">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="16" fill="#1877F2"/>
+            <path fill="#fff" d="M18.5 31.8V20.63h3.73L22.94 16H18.5v-3c0-1.27.62-2.5 2.61-2.5h2.02V6.56S21.3 6.25 19.54 6.25c-3.67 0-6.04 2.23-6.04 6.23V16H9.44v4.63h4.06V31.8a16 16 0 0 0 5 0z"/>
+          </svg>
+          <span class="rating-copy">
+            <span class="rating-mark">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M2 10h4v12H2zM8 10l6-8a2 2 0 0 1 2 2l-1 5h5a2 2 0 0 1 2 2l-2 9a2.5 2.5 0 0 1-2.5 2H8z"/>
+              </svg>Facebook
+            </span>
+            <span class="rating-label">Recommended</span>
+          </span>
+        </a>
+      </div>
       <div class="hero-logo"><img src="/home-images/Logo_with_number.webp" width="328" height="142" alt="Ozarks Concrete Coatings" style="filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))"/></div>
       <h1 class="hero-h1"><span class="hero-lead">Southwest Missouri’s trusted leader in</span> <span class="r">Epoxy</span> Garage Floors <br/>&amp; Concrete Coatings</h1>
       <p class="hero-sub">Based in Nixa · Serving Springfield and Southwest Missouri</p>
