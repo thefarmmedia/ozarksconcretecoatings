@@ -135,7 +135,7 @@
     <div class="result-card" id="resultCard" tabindex="-1">
       <div class="result-summary">
         <h2 class="result-label">Estimated Ballpark Investment</h2>
-        <div class="result-range" id="resultRange">$0 – $0</div>
+        <div class="result-range" id="resultRange"></div>
         <p class="result-desc" id="resultDesc"></p>
 
         <div class="result-includes">
@@ -222,8 +222,8 @@
       return;
     }
 
-    const est = calcEstimate();
-    preview.textContent = `$${est.low.toLocaleString()} – $${est.high.toLocaleString()}`;
+    // Keep the estimate out of the page until the lead is accepted.
+    preview.textContent = '$•,••• – $•,•••';
     overlay.textContent = 'Locked — unlock below to reveal';
   }
 
@@ -443,6 +443,7 @@
     step.textContent = 'Step 2: Unlock Price 🔒';
     field('step2Panel').style.display = 'none';
     field('resultCard').classList.remove('show');
+    field('resultRange').textContent = '';
     field('calculatorInfo').hidden = false;
 
     const preview = field('previewRange');
