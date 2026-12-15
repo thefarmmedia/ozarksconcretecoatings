@@ -11,6 +11,8 @@ export default async function canonicalSlash(request, context) {
   let path = url.pathname.replace(/\/+$/, '');
   if (path === '/index.html') path = '/';
   if (path === '/floor-visualizer.html') path = '/colors.html';
+  if (path === '/project-nixa-basement-gym.html') path = '/project-springfield-gray-garage.html';
+  if (path === '/project-springfield-charcoal-garage.html') path = '/project-ozark-charcoal-garage.html';
   return Response.redirect('https://ozarksconcretecoatings.com' + path + url.search, 301);
 }
 

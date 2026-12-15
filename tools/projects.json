@@ -2,24 +2,55 @@
   "colors": {
     "charcoal": {
       "label": "Charcoal flake",
-      "title": "Charcoal Garage Floor Flake | Installed Springfield Example",
-      "description": "Look at a charcoal flake floor in a Springfield two-car garage. Compare how the gray mix reads in sunlight and shade before choosing a sample.",
+      "title": "Charcoal Garage Floor Flake | Ozark, MO Installation",
+      "description": "See how a charcoal gray flake floor looks in daylight and shade in a two-car garage in Ozark, Missouri. Compare the tones before choosing a sample.",
       "body": "From the street, a charcoal mix can look like a single gray surface. Up close, lighter chips make the darker pieces stand out. The garage below shows both the shade under the doors and the brighter strip of concrete at the entrance.",
       "advice": "Set a sample beside the wall trim, then move it to the threshold. Compare both views before choosing the balance of black, white and gray. Charcoal describes the look of this installation. Ask the crew to match a current blend."
     },
     "domino": {
       "label": "Domino flake",
-      "title": "Domino Flake Floor in a Nixa Basement | Ozarks Concrete Coatings",
-      "description": "See Domino flake across a finished Nixa basement gym and compare the pattern with a small sample before choosing a blend for your own floor.",
-      "body": "Domino combines dark and light chips. The pattern looks much finer when you see it from across a room. In this Nixa basement, the speckled floor sits against neutral walls and white trim.",
-      "advice": "Try the Domino sample under your basement lights. Compare it with a piece of your baseboard or a gym mat. If the contrast is too strong, look at a gray blend alongside it.",
+      "title": "Domino Garage Floor Flake in Springfield, MO | OCC",
+      "description": "Compare the Domino sample with a completed garage floor in Wild Horse, Springfield. See the black and white chips from the driveway and at floor level.",
+      "body": "From the driveway, the fine pattern in this Wild Horse garage looks light gray. At floor level you can pick out the dark chips against the white. The two views below show how the same Domino blend looks at different distances.",
+      "advice": "Take the sample outside and compare it with your brick or siding. Then move it to the back of the garage to see how the pattern looks with the door closed.",
       "swatch": "epoxy-flake-color-option-20.jpg"
+    },
+    "raven": {
+      "label": "Raven flake",
+      "title": "Raven Flake Garage Floor in Republic, MO | Ozarks Concrete Coatings",
+      "description": "See Raven flake on a garage floor in Republic, Missouri. Compare the dark finish at the brick entrance with the lighter chips visible inside the bay.",
+      "body": "Raven creates a dark field with scattered lighter flecks. In this Republic garage, the color sets the coated bays apart from the pale concrete driveway and picks up the dark trim above the doors.",
+      "advice": "Hold the sample against the driveway and the bottom of the wall. Check the contrast with the doors open and under your overhead lights.",
+      "swatch": "raven.jpg"
     }
   },
   "projects": [
     {
-      "slug": "springfield-charcoal-garage",
-      "title": "Charcoal Flake Garage Floor in Springfield, MO",
+      "slug": "ozark-charcoal-garage",
+      "title": "Charcoal Gray Flake Garage Floor in Ozark, MO",
+      "city": "Ozark",
+      "state": "MO",
+      "cityPage": "ozark-mo",
+      "service": "Epoxy garage floors",
+      "servicePage": "garage-floors",
+      "also": [
+        "residential"
+      ],
+      "color": "charcoal",
+      "description": "See the full-flake coating on a two-car garage in Ozark, Missouri. The photo shows how sunlight changes the look of the gray floor at the entrance.",
+      "body": "This two-car garage in Ozark had stains and worn concrete. Our crew ground the surface, repaired cracks and installed a full-flake floor with a UV-stable polyaspartic topcoat. The same gray finish looks much lighter where sunlight reaches the entrance.",
+      "detail": "The floor meets a raised edge along the side wall. When planning a similar garage, decide whether you want the edge finished to match and where the coating should stop at the door seal.",
+      "photos": [
+        [
+          "home-images/charcoal-flake-garage-floor-springfield-mo-1.webp",
+          "Sunlight crossing the entrance of a two-car garage with a charcoal flake floor"
+        ]
+      ],
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid02Fqv7GVPBZX8dAWUAkMVQDhzDioS14Kj7ArkGh1rkCe4k4WWq23ioLRR4rr45jXndl"
+    },
+    {
+      "slug": "springfield-gray-garage",
+      "title": "Gray Flake Garage Floor in Springfield, MO",
       "city": "Springfield",
       "state": "MO",
       "cityPage": "springfield-mo",
@@ -28,38 +59,17 @@
       "also": [
         "residential"
       ],
-      "color": "charcoal",
-      "description": "See a finished two-car garage in Springfield, Missouri, with charcoal flake from the back wall to the door. Compare the floor in daylight and shade.",
-      "body": "The open doors cast a sharp line of light across this two-car garage. The portion nearest the driveway looks pale in direct sun. Farther inside, the same charcoal mix picks up the darker tones of the room.",
-      "detail": "The floor meets a raised edge along the side wall. When planning a similar garage, decide whether you want the edge finished to match and where the coating should stop at the door seal.",
-      "photos": [
-        [
-          "home-images/charcoal-flake-garage-floor-springfield-mo-1.webp",
-          "Sunlight crossing the entrance of a two-car garage with a charcoal flake floor"
-        ]
-      ]
-    },
-    {
-      "slug": "nixa-basement-gym",
-      "title": "Domino Flake Basement Gym in Nixa, MO",
-      "city": "Nixa",
-      "state": "MO",
-      "cityPage": "nixa-mo",
-      "service": "Basement floor coatings",
-      "servicePage": "basement-floors",
-      "also": [
-        "residential"
-      ],
-      "color": "domino",
-      "description": "See how OCC finished a Nixa basement gym with Domino flake. View the floor at room scale and compare the blend with other basement finishes.",
-      "body": "A wide expanse of Domino flake runs across this basement gym. White door casings and the low wall trim pick up the lighter chips. The darker pieces are easiest to see near the camera.",
-      "detail": "The room has smaller windows than a garage. If your lower level gets similar light, check the sample under your ceiling fixtures. Show the installer where equipment and mats will sit and point out any past moisture before prep.",
+      "description": "See how a gray flake garage floor works with dark doors, gray walls and white trim in this Springfield, Missouri garage.",
+      "body": "In this Springfield garage, a dark entry door and wall cabinets sit above a white baseboard. The gray flake floor picks up both colors. From the low camera angle you can see individual chips in the foreground and a softer gray surface near the door.",
+      "detail": "Bring a piece of trim or a cabinet sample when you compare flake blends. If the floor will meet a painted step, decide where the coating should stop before the crew starts grinding.",
       "photos": [
         [
           "home-images/basement-mancave-floor-coating-springfield-mo-2.webp",
-          "Low view across the gray, black and white Domino floor toward the doors of the Nixa basement gym"
+          "Gray flake floor below the dark door and wall cabinets in a Springfield garage"
         ]
-      ]
+      ],
+      "colorLabel": "Gray flake with dark and light chips",
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid031K98hHCDu9swSudREKySew2KFk8VjoMzL7gvvt91X1azUVPu3vusrhavc7CG17kcl"
     },
     {
       "slug": "springfield-showroom",
@@ -69,7 +79,7 @@
       "cityPage": "springfield-mo",
       "service": "Commercial flooring",
       "servicePage": "commercial",
-      "colorLabel": "Full flake with a polyaspartic finish",
+      "colorLabel": "Stonehenge flake with a polyaspartic finish",
       "description": "View the finished Premier Sports Cars showroom in Springfield, Missouri. See how a light full-flake floor looks under vehicles and showroom lights.",
       "body": "OCC installed a full-flake polyaspartic floor at Premier Sports Cars in Springfield. The light floor carries across the vehicle display area, with darker chips visible between the tires and the edge of the bay.",
       "detail": "The two views show the same floor from behind a vehicle and from the side. For an active showroom, decide where to move vehicles during prep and confirm when the coating can take tire traffic before arranging deliveries.",
@@ -82,7 +92,8 @@
           "home-images/hero-bg.webp",
           "Rear view of a showroom vehicle and the coated floor under overhead strip lights"
         ]
-      ]
+      ],
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid08dyEk6ur86LEDt47eaTTBdKTPU3aHcCDhYuXbaAn3vvqccA4eEbo1xsYgzBeVqVMl"
     },
     {
       "slug": "purdy-fire-district",
@@ -109,7 +120,185 @@
           "purdy-fire-district-commercial-floor-overview.webp",
           "Finished commercial floor extending into the adjoining room in Purdy"
         ]
-      ]
+      ],
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid06pN5a85nPUc4kvsZ6N3acWcrGjamuxDd9XCjmpYQJewQ8SUWM6LQFENgJ9rN5jtUl"
+    },
+    {
+      "slug": "nixa-three-car-garage",
+      "title": "Three-Car Garage Floor in Nixa, MO",
+      "city": "Nixa",
+      "state": "MO",
+      "cityPage": "nixa-mo",
+      "service": "Epoxy garage floors",
+      "servicePage": "garage-floors",
+      "description": "See the flake floor across both entries of a three-car garage in Nixa. Learn how the crew prepared the slab and finished the two thresholds.",
+      "body": "The brick pier divides this Nixa garage into a double opening and a single opening. We ground the concrete, repaired cracks and broadcast flake across the floor. A polyurea and polyaspartic coating system gives both bays the same finish.",
+      "detail": "Walk both openings with the installer. Mark the line where each door seal touches the slab and compare the edges from the driveway. A consistent stopping point makes the bays look like one floor.",
+      "photos": [
+        [
+          "three-car-garage-floor-coating-springfield-mo.jpg",
+          "Gray flake floor across the two openings of a brick three-car garage in Nixa"
+        ]
+      ],
+      "also": [
+        "residential"
+      ],
+      "colorLabel": "Full flake with a gray finish",
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid0AVDQf84XnBhbtJo472Vcyoo7iSsAB59qxk4gzjb3zBeB155FHWKvWwWSsmUyPHA7l"
+    },
+    {
+      "slug": "strafford-metallic-basement",
+      "title": "Metallic Epoxy Basement Floor in Strafford, MO",
+      "city": "Strafford",
+      "state": "MO",
+      "cityPage": "strafford-mo",
+      "service": "Metallic epoxy floors",
+      "servicePage": "metallic-epoxy",
+      "description": "Explore the silver and charcoal pattern in a Strafford basement. See how the metallic epoxy reflects light across the room and around the columns.",
+      "body": "Dark bands of metallic epoxy run through a silver base in this Strafford basement. The reflections from the recessed lights are strongest at the far end, while the broad swirls are easy to see in the foreground.",
+      "detail": "Show the installer where you plan to put rugs, furniture and partitions. In an open basement, that helps the crew plan which areas of the pattern will stay in view. Ask about moisture testing before selecting a finish.",
+      "photos": [
+        [
+          "metallic-epoxy-floor-springfield-mo-2.jpg",
+          "Silver and charcoal metallic epoxy flowing around the columns in a Strafford basement"
+        ]
+      ],
+      "also": [
+        "basement-floors",
+        "residential"
+      ],
+      "colorLabel": "Silver and charcoal metallic epoxy",
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid0jMUdWgxeUSFGDxuuwX9qdrjaFvRyuyQCrYFd9UowKSAUUjQ9z2AyD5rub2hLFvr2l"
+    },
+    {
+      "slug": "rogersville-garage-walkway",
+      "title": "Garage, Porch and Walkway Coatings in Rogersville, MO",
+      "city": "Rogersville",
+      "state": "MO",
+      "cityPage": "rogersville-mo",
+      "service": "Epoxy garage floors",
+      "servicePage": "garage-floors",
+      "description": "See the garage, front porch and concrete walk at one Rogersville home. Compare the finish in the garage with the path out to the front door.",
+      "body": "This Rogersville homeowner wanted the path to the front door to look as finished as the garage. We ground the concrete, repaired the surface and applied decorative flake with a UV-stable polyaspartic topcoat across the three areas.",
+      "detail": "Walk the route from the driveway to the door after rain. Point out any spots where water collects and discuss the texture you want on the exposed walkway and covered porch.",
+      "photos": [
+        [
+          "front-porch-walkway-coating-springfield-mo-1.jpg",
+          "Coated front walk running beside the siding to a covered entry in Rogersville"
+        ],
+        [
+          "epoxy-flake-garage-floor-springfield-mo-31.jpg",
+          "View from the driveway into the finished Rogersville garage"
+        ],
+        [
+          "epoxy-flake-garage-floor-springfield-mo-33.jpg",
+          "Light flake floor beneath the raised garage door in Rogersville"
+        ]
+      ],
+      "also": [
+        "patio-coatings"
+      ],
+      "colorLabel": "Decorative flake with a polyaspartic topcoat",
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid02LoMgour12aCrRqAQ9PqbdVoYz6tsFtRkoUZVsKEEkVwJaN4ekyXHYSe9SQgHR8QTl"
+    },
+    {
+      "slug": "republic-raven-garage",
+      "title": "Raven Flake Garage Floor in Republic, MO",
+      "city": "Republic",
+      "state": "MO",
+      "cityPage": "republic-mo",
+      "service": "Epoxy garage floors",
+      "servicePage": "garage-floors",
+      "description": "Compare the Raven garage floor from the driveway and inside a brick garage in Republic, Missouri. See how the dark flake meets the lighter concrete.",
+      "body": "At this Republic home, the new Raven floor starts just inside the brick openings. From outside, the two bays read as a dark band across the front of the garage. The closer photo shows the lighter chips scattered across the floor.",
+      "detail": "Compare a dark blend with the color of your driveway and baseboards. If you work on small parts, look at the sample under the lights above your workbench as well.",
+      "photos": [
+        [
+          "black-flake-garage-floor-springfield-mo-1.jpg",
+          "Dark Raven flake at the brick garage openings in Republic"
+        ],
+        [
+          "black-flake-garage-floor-springfield-mo-2.jpg",
+          "Light chips visible across the dark Raven floor inside the garage"
+        ]
+      ],
+      "color": "raven",
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid02woFES8k6UXvrHrXN7tLojwexrWbvCbDjWTpCkwEHxDHor8zgEYcNuZLzj3YR9qzBl"
+    },
+    {
+      "slug": "branson-green-flake-garage",
+      "title": "Custom Green Accent Garage Floor in Branson, MO",
+      "city": "Branson",
+      "state": "MO",
+      "cityPage": "branson-mo",
+      "service": "Epoxy garage floors",
+      "servicePage": "garage-floors",
+      "description": "Look closely at the black, gray, white and neon green flake in this Branson garage. See how the mix changes in sunlight and shade.",
+      "body": "The owner of this Branson garage wanted a custom mix. Small neon green pieces interrupt the black, gray and white flake. The wide view shows how the colors blend together at the threshold, while the close-up makes the green much easier to spot.",
+      "detail": "Choose the neutral base first. Then compare the amount of accent color on a large sample. A few bright chips can look quite different when repeated across an entire garage.",
+      "photos": [
+        [
+          "colorful-flake-garage-floor-closeup-springfield-mo-1.jpg",
+          "Custom flake floor at the driveway edge of a Branson garage"
+        ],
+        [
+          "colorful-flake-garage-floor-closeup-springfield-mo-2.jpg",
+          "Green accent chips in the black, white and gray flake blend"
+        ]
+      ],
+      "colorLabel": "Custom black, gray, white and neon green flake",
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid03684eNtncxNfEML33tdRsALRfDsKJxK9BYcKFGmtF5yfxCWesX7M9S9SVQZuSHgB5l"
+    },
+    {
+      "slug": "laquey-high-school-walkway",
+      "title": "Laquey High School Gym Walkway Coating",
+      "city": "Laquey",
+      "state": "MO",
+      "cityPage": "service-areas",
+      "service": "School flooring",
+      "servicePage": "churches-schools",
+      "description": "See the full-flake upper walkways at Laquey High School in Missouri. Follow the coated concrete around the railings above the gym floor.",
+      "body": "The upper walkways at Laquey High School carry students, staff and spectators around the gym. We prepared the worn concrete and installed a full-flake coating between the railings and the walls. The new surface adds texture along the walking route.",
+      "detail": "For a school project, map out the entrances, stairs and railings with the facilities team. Plan access around practices and games so pedestrians can stay off the floor while it cures.",
+      "photos": [
+        [
+          "school-gym-walkway-floor-coating-laquey-mo-2.jpg",
+          "Upper walkway between the red railing and the wall at Laquey High School"
+        ],
+        [
+          "school-gym-walkway-floor-coating-laquey-mo-4.jpg",
+          "Finished full-flake walkway overlooking the basketball court in Laquey"
+        ]
+      ],
+      "also": [
+        "commercial"
+      ],
+      "colorLabel": "Full-flake concrete coating",
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid0RFCm5dg4LimVfAPiCrZc3nB95Sb5CxHvrZWbe2CTvGvJMHR16aeZ8WfkUWZsirKAl"
+    },
+    {
+      "slug": "springfield-domino-garage",
+      "title": "Domino Flake Garage in Wild Horse, Springfield, MO",
+      "city": "Springfield",
+      "state": "MO",
+      "cityPage": "springfield-mo",
+      "service": "Epoxy garage floors",
+      "servicePage": "garage-floors",
+      "description": "View the finished Domino flake garage in Wild Horse, Springfield, Missouri, from the driveway and up close at floor level.",
+      "body": "The brick opening frames a light gray floor in this Wild Horse garage. The view from inside shows how black and white Domino chips create that gray appearance. The pattern continues right up to the wall beneath the electrical panel.",
+      "detail": "Check a sample next to the wall paint and at the edge of the concrete. The contrast between the dark and light flakes is easiest to judge at close range, while the overall color is clearer from several steps away.",
+      "photos": [
+        [
+          "project-images/springfield-domino-garage.jpg",
+          "Domino flake floor seen through the open brick garage in Wild Horse, Springfield"
+        ],
+        [
+          "project-images/springfield-domino-detail.jpg",
+          "Close view of black and white Domino chips inside the Springfield garage"
+        ]
+      ],
+      "color": "domino",
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid0RKa8Pjs3UcYhLBZbV1kdxyrQ9iL53vpjAGVKUXyLNKUu3jkLaWsmL1ANq9jwcoQfl"
     }
   ]
 }

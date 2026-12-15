@@ -39,8 +39,12 @@ def photo(pair, lazy=True):
     path, alt = pair
     assert alt and re.fullmatch(r"[\w./-]+", path) and ".." not in path
     w, ht = Image.open(path).size
+    small = "project-images/" + Path(path).stem + "-small.webp"
+    responsive = ""
+    if "/" not in path and w > 560 and Path(small).is_file():
+        responsive = f' srcset="/{small} 560w, /{path} {w}w" sizes="(max-width: 600px) 94vw, 560px"'
     load = 'loading="lazy"' if lazy else 'fetchpriority="high"'
-    return f'<img src="/{path}" width="{w}" height="{ht}" alt="{h(alt)}" {load}/>'
+    return f'<img src="/{path}"{responsive} width="{w}" height="{ht}" alt="{h(alt)}" {load}/>'
 
 
 def card(p):
@@ -108,6 +112,11 @@ for p in PROJECTS:
     for key in {service, city, "gallery", *p.get("also", [])}:
         assert Path(key + ".html").exists()
         links[key].append(card(p))
+    source = p.get("source")
+    citation = ""
+    if source:
+        assert re.fullmatch(r"https://www\.facebook\.com/ozarksconcretecoatings/posts/[a-zA-Z0-9]+", source)
+        citation = f'<p><a href="{h(source)}">View the original project on Facebook</a></p>'
     more = "".join(f"<figure>{photo(pair)}<figcaption>{h(pair[1])}</figcaption></figure>"
                    for pair in p["photos"][1:])
     make_page("project-" + p["slug"], p, "gallery", "Project gallery", f"""
@@ -119,7 +128,7 @@ for p in PROJECTS:
 <p>{link(service, p['service'])} · {link(city, area)}</p>
 </div>{photo(p["photos"][0], False)}</div>
 <h2>What to consider for a similar floor</h2>
-<p>{h(p['detail'])}</p>{more}""", p["photos"], True)
+<p>{h(p['detail'])}</p>{more}{citation}""", p["photos"], True)
 
 for key, c in COLORS.items():
     examples = [p for p in PROJECTS if p.get("color") == key]
