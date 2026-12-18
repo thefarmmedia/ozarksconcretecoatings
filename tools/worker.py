@@ -69,7 +69,7 @@ def scan(home,now):
             # Unknown watermark provenance always stays private for inspection.
             status='review branding'
             if re.match(r'^\s*watermarked\b',label,re.I):
-                # Private Facebook staging only. Never derive clean assets from branded files.
+                # Retain the branded Facebook originals and isolate any cropped derivatives.
                 for i,source in enumerate(originals,1):
                     with Image.open(source) as image:
                         require(image.format in ('JPEG','PNG','WEBP') and not getattr(image,'is_animated',False),'Review image')
@@ -78,6 +78,10 @@ def scan(home,now):
                     if not dest.exists():dest.write_bytes(source.read_bytes())
                     require(dest.read_bytes()==source.read_bytes(),'Check staged Facebook copy')
                 status='facebook preview only - clean originals required'
+                from occ_crop import stage_crops
+                base=slug(f'{color} flake {kind} {city} {state}')
+                if stage_crops(originals,target/'crop-review',base):
+                    status='cropped copies ready for review'
             elif os.getenv('OCC_CLEAN_INPUT')=='confirmed':
                 render(originals,target,slug(f'{uid} {color} {kind} {city} {state}'))
                 status='prepared'
