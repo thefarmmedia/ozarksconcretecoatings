@@ -25,8 +25,13 @@ def parse(name):
     s=Path(name).stem.replace('–','-').replace('—','-').strip()
     job=re.search(r'\s*\[([A-Za-z0-9_-]{1,48})\]$',s)
     if job:s=s[:job.start()]
+    # Explorer adds a parenthesized index when renaming multiple files.
+    s=re.sub(r'\s*\((\d{1,4})\)\s*$',r' \1',s)
     s=re.sub(r'[_|]+',' - ',s)
     m=re.fullmatch(r'(.+)\s*-\s*([a-zA-Z ]+?)\s*-\s*([a-zA-Z .\']+?)[, .]+([A-Za-z]{2})\s*[-. ]+\s*(\d{1,4})',s.strip())
+    if not m:
+        m=re.fullmatch(r'((?:\w+[ -]car +)?(?:garage|shop|basement|commercial kitchen|commercial|patio|walkway)(?: floor)?)'
+                       r'\s+([a-z ]+? flake)\s+([a-z .\x27]+?)[, ]+([a-z]{2})\s+(\d{1,4})',s.strip(),re.I)
     require(m,'Missing or ambiguous filename fields')
     kind,finish,city,state,seq=m.groups()
     kind=slug(kind).replace('-',' ')

@@ -2,6 +2,10 @@ from intake import *
 import tempfile,shutil
 from datetime import timezone
 C['inbox']='offline-test'
+for index in range(1,9):
+    for suffix in (f'{index:02}',f'({index})'):
+        assert parse(f'Three Car Garage Coyote Flake Republic MO {suffix}.jpg') == (
+            ('Three-car garage','coyote','Republic','MO',''),index)
 def reject(call):
     try:call()
     except ValueError:return
