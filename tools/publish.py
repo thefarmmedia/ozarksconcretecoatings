@@ -41,7 +41,7 @@ def photo(pair, lazy=True):
     w, ht = Image.open(path).size
     small = "project-images/" + Path(path).stem + "-small.webp"
     responsive = ""
-    if "/" not in path and w > 560 and Path(small).is_file():
+    if ("/" not in path or path.startswith("project-images/occ-")) and w > 560 and Path(small).is_file():
         responsive = f' srcset="/{small} 560w, /{path} {w}w" sizes="(max-width: 600px) 94vw, 560px"'
     load = 'loading="lazy"' if lazy else 'fetchpriority="high"'
     return f'<img src="/{path}"{responsive} width="{w}" height="{ht}" alt="{h(alt)}" {load}/>'
@@ -104,6 +104,16 @@ def make_page(slug, p, parent, parent_name, content, photos, project=False):
 </main>{suffix}"""
 
 
+def finder(items):
+    rows = []
+    for item in items:
+        service = item["servicePage"]
+        sector = "Residential" if "residential" in item.get("also", []) or service in ("garage-floors","basement-floors") else ("Commercial" if service in ("commercial","churches-schools") else "Other")
+        rows.append([item["slug"],item["title"],item["photos"][0],COLORS[item["color"]]["label"] if item.get("color") else item["colorLabel"],item["city"],item["state"],item.get("type",item["service"]),service.replace("-"," ").title(),sector])
+    payload = json.dumps(rows,ensure_ascii=False).replace("<", chr(92)+"u003c")
+    return f'<div class="occ-find"><script type="application/json">{payload}</script></div><script src="/occ-gallery.js" defer></script>'
+
+
 for p in PROJECTS:
     service, city = p["servicePage"], p["cityPage"]
     color = p.get("color")
@@ -119,6 +129,14 @@ for p in PROJECTS:
         citation = f'<p><a href="{h(source)}">View the original project on Facebook</a></p>'
     more = "".join(f"<figure>{photo(pair)}<figcaption>{h(pair[1])}</figcaption></figure>"
                    for pair in p["photos"][1:])
+    related = ""
+    seen = {p["slug"]}
+    for label, subset in [("Same finish", [q for q in PROJECTS if color and q.get("color")==color]),
+                          ("More in " + p["city"], [q for q in PROJECTS if (q["city"],q["state"])==(p["city"],p["state"])])]:
+        picks = [q for q in subset if q["slug"] not in seen][:3]
+        if picks:
+            related += f'<h2>{h(label)}</h2><div class="occ-cards">' + "".join(map(card,picks)) + "</div>"
+            seen.update(q["slug"] for q in picks)
     make_page("project-" + p["slug"], p, "gallery", "Project gallery", f"""
 <div class="occ-feature"><div>
 <span class="sec-label">{h(p['city'])}, {h(p['state'])} · Completed project</span>
@@ -128,7 +146,7 @@ for p in PROJECTS:
 <p>{link(service, p['service'])} · {link(city, area)}</p>
 </div>{photo(p["photos"][0], False)}</div>
 <h2>What to consider for a similar floor</h2>
-<p>{h(p['detail'])}</p>{more}{citation}""", p["photos"], True)
+<p>{h(p['detail'])}</p>{more}{citation}{related}<script defer src="/occ-gallery.js"></script>""", p["photos"], True)
 
 for key, c in COLORS.items():
     examples = [p for p in PROJECTS if p.get("color") == key]
@@ -141,8 +159,8 @@ for key, c in COLORS.items():
 <span class="sec-label">Installed finishes</span><h1>{h(c["label"])}</h1>
 <p>{h(c["body"])}</p><p>{h(c["advice"])}</p>
 </div>{photo(swatch, False)}</div>
-<h2>See the installation</h2>
-<div class="occ-cards">{''.join(card(p) for p in examples)}</div>""",
+<h2>See the installation</h2>{finder(examples) if len(examples)>12 else ""}
+<div class="occ-cards">{''.join(card(p) for p in examples[:12])}</div>""",
               ([swatch] if swatch not in pictures else []) + pictures)
 
 for path, content in generated.items():
@@ -156,10 +174,11 @@ for path in Path(".").glob("*.html"):
     html = re.sub(r'<!-- projects:start -->.*?<!-- projects:end -->\n?', '', src, flags=re.S)
     if path.stem in links:
         heading = "Flake colors on real floors" if path.stem == "colors" else "Featured installations"
-        cards = "\n".join(links[path.stem])
+        cards = "\n".join(links[path.stem][:12] if path.stem != "colors" else links[path.stem])
+        filters = finder(PROJECTS) if path.stem == "gallery" else ""
         block = f"""<!-- projects:start -->
 <section class="occ-stories">
-<h2>{heading}</h2>
+<h2>{heading}</h2>{filters}
 <div class="occ-cards">{cards}</div>
 </section>
 <!-- projects:end -->
