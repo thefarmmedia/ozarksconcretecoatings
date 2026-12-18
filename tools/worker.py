@@ -27,12 +27,12 @@ def groups():
     for item in children(C['inbox']):
         if item['mimeType']=='application/vnd.google-apps.folder':
             if item['name'].upper().startswith('OCC-TEST-'):continue
-            yield item['id'],list(children(item['id']))
+            yield item['id'],list(children(item['id'])),item['name']
         else:
             try:tag=parse(item['name'])[0][-1]
             except ValueError:tag=''
             loose[tag].append(item)
-    for tag,items in loose.items():yield ('job-'+tag if tag else ''),items
+    for tag,items in loose.items():yield ('job-'+tag if tag else ''),items,''
 
 def scan(home,now):
     home=home.resolve()
@@ -40,9 +40,9 @@ def scan(home,now):
     home.mkdir(exist_ok=True,parents=True)
     db=tracker(home/'ledger.sqlite')
     db.execute('CREATE TABLE IF NOT EXISTS observed (folder TEXT PRIMARY KEY, fingerprint TEXT, since INTEGER, status TEXT)')
-    for folder,items in groups():
+    for folder,items,label in groups():
         if not items:continue
-        fingerprint=hashlib.sha256(json.dumps(sorted(items,key=lambda x:x['id']),sort_keys=True).encode()).hexdigest()
+        fingerprint=hashlib.sha256(json.dumps([label,sorted(items,key=lambda x:x['id'])],sort_keys=True).encode()).hexdigest()
         old=db.execute('SELECT fingerprint,since,status FROM observed WHERE folder=?',(folder,)).fetchone()
         if not old or old[0]!=fingerprint:
             with db:db.execute('INSERT OR REPLACE INTO observed VALUES(?,?,?,?)',(folder,fingerprint,now,'waiting'))
@@ -68,7 +68,17 @@ def scan(home,now):
             kind,color,city,state,_=meta
             # Unknown watermark provenance always stays private for inspection.
             status='review branding'
-            if os.getenv('OCC_CLEAN_INPUT')=='confirmed':
+            if re.match(r'^\s*watermarked\b',label,re.I):
+                # Private Facebook staging only. Never derive clean assets from branded files.
+                for i,source in enumerate(originals,1):
+                    with Image.open(source) as image:
+                        require(image.format in ('JPEG','PNG','WEBP') and not getattr(image,'is_animated',False),'Review image')
+                        image.verify()
+                    dest=target/f'facebook-{i:02}{source.suffix}'
+                    if not dest.exists():dest.write_bytes(source.read_bytes())
+                    require(dest.read_bytes()==source.read_bytes(),'Check staged Facebook copy')
+                status='facebook preview only - clean originals required'
+            elif os.getenv('OCC_CLEAN_INPUT')=='confirmed':
                 render(originals,target,slug(f'{uid} {color} {kind} {city} {state}'))
                 status='prepared'
             with db:
