@@ -22,9 +22,60 @@
       "body": "Raven creates a dark field with scattered lighter flecks. In this Republic garage, the color sets the coated bays apart from the pale concrete driveway and picks up the dark trim above the doors.",
       "advice": "Hold the sample against the driveway and the bottom of the wall. Check the contrast with the doors open and under your overhead lights.",
       "swatch": "raven.jpg"
+    },
+    "coyote": {
+      "label": "Coyote flake",
+      "title": "Coyote Flake Garage Floor | Republic, Missouri",
+      "description": "See Coyote flake in a three-car garage in Republic, MO. Compare the color sample with a close-up of the floor and a view from the driveway.",
+      "body": "In this Republic garage, individual light and dark flakes stand out near the threshold. Step back to the driveway and those same chips blend into a more uniform pattern across all three bays.",
+      "advice": "Compare the sample with the photos below. Look at the mix beside the white garage walls, then at the open doorway where daylight falls across the coating.",
+      "swatch": "epoxy-flake-color-option-12.jpg"
     }
   },
   "projects": [
+    {
+      "slug": "republic-coyote-three-car-garage",
+      "title": "Three-Car Garage Floor Coating in Republic, MO Featuring Coyote Flake",
+      "description": "See the concrete before coating and the finished Coyote flake floor in this three-car garage in Republic, Missouri, from the driveway to the threshold.",
+      "city": "Republic",
+      "state": "MO",
+      "cityPage": "republic-mo",
+      "service": "Epoxy garage floors",
+      "servicePage": "garage-floors",
+      "also": [
+        "residential"
+      ],
+      "color": "coyote",
+      "body": "Our crew completed this three-car garage floor in Republic with Coyote flake. The view from the driveway shows the finish across the full garage. In the closer views, you can see the individual chips and the edge of the coating at the entrance.",
+      "detail": "The fifth photo shows the bare concrete before our crew got started. Compare it with the finished floor from the same side of the garage, using the steps and the door into the house as reference points.",
+      "photos": [
+        [
+          "coyote-flake-three-car-garage-republic-mo-01.webp",
+          "Finished three-car garage floor with Coyote flake in Republic, Missouri"
+        ],
+        [
+          "coyote-flake-three-car-garage-republic-mo-02.webp",
+          "Full view of the coated floor from the garage entrance"
+        ],
+        [
+          "coyote-flake-three-car-garage-republic-mo-03.webp",
+          "Close-up of the light and dark Coyote flakes near the garage floor"
+        ],
+        [
+          "coyote-flake-three-car-garage-republic-mo-04.webp",
+          "Coated concrete edge where the garage meets the driveway"
+        ],
+        [
+          "coyote-flake-three-car-garage-republic-mo-05.webp",
+          "Bare concrete floor before coating in the Republic garage"
+        ],
+        [
+          "coyote-flake-three-car-garage-republic-mo-06.webp",
+          "Exterior of the Republic home with its three-car garage"
+        ]
+      ],
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid02vvMdDsEd3sd2RhBWxwhxwVBmHN3WiwA3emLLXxd8QWrSS2Ft83bjuW8GMFJKEsial"
+    },
     {
       "slug": "ozark-charcoal-garage",
       "title": "Charcoal Gray Flake Garage Floor in Ozark, MO",
