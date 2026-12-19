@@ -30,9 +30,64 @@
       "body": "In this Republic garage, individual light and dark flakes stand out near the threshold. Step back to the driveway and those same chips blend into a more uniform pattern across all three bays.",
       "advice": "Compare the sample with the photos below. Look at the mix beside the white garage walls, then at the open doorway where daylight falls across the coating.",
       "swatch": "epoxy-flake-color-option-12.jpg"
+    },
+    "wombat": {
+      "label": "Wombat flake",
+      "title": "Wombat Flake Garage Floor | Nixa, Missouri",
+      "description": "Compare the Wombat flake sample with seven photos of a finished three-car garage in Nixa, Missouri.",
+      "body": "Up close, the black and white chips stand out against the gray. From the driveway, the same mix gives this Nixa garage a soft gray floor that picks up the colors of the cabinets.",
+      "advice": "Look at the third photo for the individual flakes. Then compare the floor by the open door with the area under the cabinets to see how the blend looks in shade.",
+      "swatch": "epoxy-flake-color-option-18.jpg"
     }
   },
   "projects": [
+    {
+      "slug": "nixa-wombat-three-car-garage",
+      "title": "Three-Car Garage Floor Coating in Nixa, MO Featuring Wombat Flake",
+      "description": "See how Wombat flake looks in a three-car garage in Nixa, Missouri, from the individual chips to the full floor viewed from the driveway.",
+      "city": "Nixa",
+      "state": "MO",
+      "cityPage": "nixa-mo",
+      "service": "Epoxy garage floors",
+      "servicePage": "garage-floors",
+      "also": [
+        "residential"
+      ],
+      "color": "wombat",
+      "body": "Our crew coated this three-car garage floor in Nixa with Wombat flake. The black and gray in the floor tie in with the cabinets along the back wall, and the white chips pick up the lighter walls and trim.",
+      "detail": "The third photo gives you a close look at the individual flakes. In the next photo, step back to the driveway to see how they blend together across the floor.",
+      "photos": [
+        [
+          "wombat-flake-three-car-garage-nixa-mo-01.webp",
+          "Wombat flake garage floor with gray and black cabinets in Nixa, Missouri"
+        ],
+        [
+          "wombat-flake-three-car-garage-nixa-mo-02.webp",
+          "Wide view of the three-car garage floor from the open door"
+        ],
+        [
+          "wombat-flake-three-car-garage-nixa-mo-03.webp",
+          "Close-up of black, white and gray Wombat flakes"
+        ],
+        [
+          "wombat-flake-three-car-garage-nixa-mo-04.webp",
+          "Finished floor viewed from the driveway through the brick garage entrance"
+        ],
+        [
+          "wombat-flake-three-car-garage-nixa-mo-05.webp",
+          "Coated garage floor from the left bay toward the steps"
+        ],
+        [
+          "wombat-flake-three-car-garage-nixa-mo-06.webp",
+          "Low view across the Wombat floor toward the cabinets and side window"
+        ],
+        [
+          "wombat-flake-three-car-garage-nixa-mo-07.webp",
+          "View of the attached garage from the front lawn"
+        ]
+      ],
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid02UEdWgRVWMgh8aVikmDx1ski9BVCCwe5jcLsEZRNJkMNkAdQiS1rbPAAXy27mPwEnl"
+    },
     {
       "slug": "republic-coyote-three-car-garage",
       "title": "Three-Car Garage Floor Coating in Republic, MO Featuring Coyote Flake",
