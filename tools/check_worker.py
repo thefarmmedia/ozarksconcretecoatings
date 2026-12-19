@@ -27,5 +27,5 @@ with TemporaryDirectory() as folder:
     assert all((branded/f'facebook-{i:02}.jpg').read_bytes()==photos[str(i)] for i in range(1,5))
     assert not list(branded.glob('google-*')) and not list(branded.glob('*.webp'))
 assert len(w.facebook_payload('preview',list(photos))['attached_media'])==4
-assert w.google_payload('Preview',w.C['website']+'/project-images/occ-fixture.jpg')['media'][0]['mediaFormat']=='PHOTO'
+assert w.google_payload('Preview',w.C['website']+'/project-images/occ-fixture.jpg')['media'][0]['sourceUrl'].endswith('occ-fixture.jpg')
 print('PASS simulated Drive poll, 4 downloads, debounce, replay and social payload shapes')

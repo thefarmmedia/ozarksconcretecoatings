@@ -101,10 +101,72 @@ def facebook_payload(caption,ids,place=None):
     return payload
 
 def google_payload(summary,photo):
+    require(isinstance(summary,str) and 1 <= len(summary.strip()) <= 1500
+            and re.search('[a-zA-Z]',summary) and 'NEEDS_REVIEW' not in summary.upper(),'Missing or invalid Google caption')
+    summary=summary.strip()
     require(photo.startswith(C['website']+'/project-images/occ-') and photo.endswith('.jpg') and '..' not in photo,'Use a clean OCC hosted JPEG')
     require(not re.search(r'#|\d{3}',summary),'Check GBP text')
     return dict(languageCode='en-US',topicType='STANDARD',summary=summary,
-        callToAction=dict(actionType='CALL'),media=[dict(mediaFormat='PHOTO',sourceUrl=photo)])
+        callToAction=dict(actionType='CALL'),media=[dict(sourceUrl=photo)])
+
+def verified_google_post(db,uid,summary,photo,request):
+    """Called through deliver. Persist the receipt before any read or correction."""
+    payload=google_payload(summary,photo)
+    profile=C.get('profile')
+    require(profile and re.fullmatch(r'accounts/\d+/locations/\d+',profile),'Verify the Google location first')
+    collection=profile+'/localPosts'
+    def create():
+        result=request('POST',collection,payload)
+        return dict(name=result['name'],payload=payload)
+    receipt=once(db,uid,'google-create',create)
+    name=receipt['name']
+    require(receipt['payload']==payload and re.fullmatch(collection+r'/[A-Za-z0-9_-]+',name),
+            'Google receipt belongs to another location or different content')
+    def read_back():
+        try:
+            post=request('GET',name,None)
+        except (requests.Timeout,requests.ConnectionError) as exc:
+            raise SafeRetry('Retry read only') from exc
+        require(post.get('name')==name and post.get('state') in ('PROCESSING','LIVE'),
+                'Unexpected Google post or moderation state')
+        return post
+    post=read_back()
+    if not (post.get('summary') or '').strip():
+        def repair():
+            request('PATCH',name+'?updateMask=summary',dict(summary=payload['summary']))
+            return name
+        once(db,uid,'google-repair',repair)
+        post=read_back()
+    require(' '.join((post.get('summary') or '').split())==' '.join(payload['summary'].split()),
+            'Google saved an empty or different caption')
+    if post['state']=='PROCESSING':
+        raise SafeRetry('Pending Google moderation')
+    require(post.get('media') and post.get('callToAction',{}).get('actionType')=='CALL',
+            'Google photo or call button missing')
+    return dict(name=name,state='LIVE',url=post.get('searchUrl'),verified=True)
+
+def deliver_project(db,uid,facebook,website,photo,caption_writer=generate):
+    """Opt-in API path. No browser actions and no reposts during moderation."""
+    require(os.getenv('OCC_GOOGLE_ENABLED')=='yes' and os.getenv('OCC_GBP_TOKEN')
+            and re.fullmatch(r'accounts/\d+/locations/\d+',C.get('profile') or ''),'Google publishing is paused')
+    require(db.execute('SELECT 1 FROM jobs WHERE id=? AND client=?',(uid,C['client'])).fetchone(),'Unknown OCC job')
+    def request(method,path,body):
+        response=requests.request(method,'https://mybusiness.googleapis.com/v4/'+path,
+            headers={'Authorization':'Bearer '+os.environ['OCC_GBP_TOKEN']},
+            json=body,timeout=30,allow_redirects=False)
+        response.raise_for_status()
+        return response.json()
+    def google(receipt):
+        require(receipt.get('caption'),'Missing confirmed Facebook caption')
+        row=db.execute('SELECT project,finish,location FROM jobs WHERE id=? AND client=?',
+                       (uid,C['client'])).fetchone()
+        require(row,'Unknown OCC job')
+        kind,key,location=row
+        city,state=location.rsplit(' ',1)
+        meta=(kind,key,city,state,'')
+        summary=once(db,uid,'google-copy',lambda:caption_writer(meta,receipt['caption']))
+        return verified_google_post(db,uid,summary,photo,request)
+    return deliver(db,uid,facebook,google,website)
 
 if __name__=='__main__':
     scan(Path(os.environ['OCC_PRIVATE_STATE']),int(time.time()))
