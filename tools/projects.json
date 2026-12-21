@@ -46,9 +46,62 @@
       "body": "Red chips stand out against the black, white and gray in the Arrowhead sample. Across the gym walkway at Laquey High School, the colors blend into a soft gray beside the bright red railing.",
       "advice": "Look at the floor near the entrance, then follow it around the corner above the court. The wide views show how subtle the red accents look from a distance.",
       "swatch": "epoxy-flake-color-option-1.jpg"
+    },
+    "slate": {
+      "label": "Slate Hybrid Flake",
+      "title": "Slate Hybrid Flake | Garage Floor in Nixa, MO",
+      "description": "Compare the Slate Hybrid Flake sample with six photos of a finished garage floor in Nixa, Missouri, in daylight and shade.",
+      "body": "Slate Hybrid Flake gives concrete the look of natural stone. In this Nixa garage, small black and white flakes stand out at the threshold. From the driveway, the blend reads as a softer gray across both garage openings.",
+      "advice": "Compare the sample with the close-ups below, then look at the floor in the shade of the garage. Call 417-402-6821 for a free on-site estimate and see Slate Hybrid Flake in person.",
+      "swatch": "epoxy-flake-color-option-25.jpg"
     }
   },
   "projects": [
+    {
+      "slug": "nixa-slate-hybrid-flake-garage",
+      "title": "Slate Hybrid Flake Epoxy Garage Floor in Nixa, Missouri",
+      "homeTitle": "Slate Hybrid Flake Garage Floor",
+      "homeSummary": "See how the gray, black and white flakes look in the shade of this garage and in full sun at the driveway.",
+      "description": "Explore six photos of a Slate Hybrid Flake epoxy garage floor in Nixa, MO. See the stone-inspired finish up close and across both garage openings.",
+      "city": "Nixa",
+      "state": "MO",
+      "cityPage": "nixa-mo",
+      "service": "Epoxy garage floors",
+      "servicePage": "garage-floors",
+      "also": [
+        "residential"
+      ],
+      "color": "slate",
+      "body": "Transform your garage, basement or shop floor with our Slate Hybrid Flake epoxy concrete coating system, professionally installed by Ozarks Concrete Coatings throughout Springfield, Nixa, Ozark, Branson and Southwest Missouri. Slate Hybrid Flake offers a sophisticated, natural stone-inspired appearance that gives your concrete a modern, premium finish without sacrificing durability.",
+      "detail": "We diamond grind and prepare the concrete before applying the coating. The system resists abrasion, chemicals and hot tire pickup. Its slip-resistant texture is easy to sweep and mop, and a UV-stable topcoat protects the finish. Call 417-402-6821 to schedule your free on-site estimate, ask about our lifetime warranty and see Slate Hybrid Flake in person.",
+      "photos": [
+        [
+          "slate-hybrid-flake-garage-floor-01.webp",
+          "Slate Hybrid Flake epoxy floor inside a Nixa garage"
+        ],
+        [
+          "slate-hybrid-flake-garage-floor-02.webp",
+          "Ozarks Concrete Coatings trailer outside the brick garage"
+        ],
+        [
+          "slate-hybrid-flake-garage-floor-03.webp",
+          "Finished gray coating across the two garage openings"
+        ],
+        [
+          "slate-hybrid-flake-garage-floor-04.webp",
+          "Close-up of Slate Hybrid Flake where the coating meets the driveway"
+        ],
+        [
+          "slate-hybrid-flake-garage-floor-05.webp",
+          "Wide view of the finished garage floor beneath the open overhead doors"
+        ],
+        [
+          "slate-hybrid-flake-garage-floor-06.webp",
+          "Black and white flakes in the sunlit edge of the gray garage floor"
+        ]
+      ],
+      "source": "https://www.facebook.com/ozarksconcretecoatings/posts/pfbid02pdpBj4rDftwNCXnPHttzCS2SXtUhkqbEKgwo6Mk157K8w6Vhr6Gc7aEibCTnV62Ml"
+    },
     {
       "slug": "gloria-deo-academy-springfield",
       "title": "Gloria Deo Academy Hallway Floors in Springfield, MO",
