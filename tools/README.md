@@ -10,4 +10,4 @@ Edit projects.json and run `python tools/publish.py` from the repository root wi
 - Record the OCC post permalink in source. Match the actual image, check the location and project caption, and keep any named blend tied to that particular installation. Service areas, ad targeting, filenames and old gallery captions alone are insufficient.
 - The charcoal description refers to the gray appearance of the Ozark floor. It is not a catalog SKU. Domino is the Wild Horse job and Raven is the Republic job. Historical image URLs are retained for incoming links.
 
-The first three entries in projects.json appear on the homepage. Put new installations first. Optional homeTitle and homeSummary fields shorten the card copy. Run python tools/publish.py and include index.html when publishing.
+The first six entries in projects.json appear on the homepage. Put new installations first. Optional homeTitle and homeSummary fields shorten the card copy. Run python tools/publish.py and include index.html when publishing.

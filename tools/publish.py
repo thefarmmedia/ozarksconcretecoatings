@@ -167,7 +167,7 @@ def home_card(p):
 home = read("index.html")
 start, end = "<!-- recent:start -->", "<!-- recent:end -->"
 assert home.count(start) == home.count(end) == 1
-cards = "\n".join(home_card(p) for p in PROJECTS[:3])
+cards = "\n".join(home_card(p) for p in PROJECTS[:6])
 updated = home.split(start)[0] + start + "\n" + cards + "\n" + end + home.split(end)[1]
 if updated != home:
     save("index.html", updated)
