@@ -145,6 +145,34 @@ for key, c in COLORS.items():
 <div class="occ-cards">{''.join(card(p) for p in examples)}</div>""",
               ([swatch] if swatch not in pictures else []) + pictures)
 
+def home_card(p):
+    title = h(p.get("homeTitle", p["title"]))
+    url = f'/project-{p["slug"]}.html'
+    photos = p["photos"]
+    thumbs = "".join(f'<a href="/{pair[0]}">{photo(pair)}</a>' for pair in photos[1:])
+    more = (f'<details><summary>View {len(photos)-1} more photos</summary>'
+            f'<div class="rp-thumbs">{thumbs}</div></details>') if thumbs else ""
+    return f"""<article class="rp-card">
+<a class="rp-cover" href="{url}">{photo(photos[0])}</a>
+<div class="rp-copy">
+<div class="rp-city">{h(p['city'])}, {h(p['state'])}</div>
+<h3><a href="{url}">{title}</a></h3>
+<p>{h(p.get('homeSummary', p['body']))}</p>
+{more}
+<a class="rp-link" href="{url}" aria-label="View project: {title} in {h(p['city'])}">View project →</a>
+</div>
+</article>"""
+
+
+home = read("index.html")
+start, end = "<!-- recent:start -->", "<!-- recent:end -->"
+assert home.count(start) == home.count(end) == 1
+cards = "\n".join(home_card(p) for p in PROJECTS[:3])
+updated = home.split(start)[0] + start + "\n" + cards + "\n" + end + home.split(end)[1]
+if updated != home:
+    save("index.html", updated)
+
+
 for path, content in generated.items():
     save(path, content)
 for path in Path(".").glob("*.html"):
