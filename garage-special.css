@@ -1,0 +1,81 @@
+.garage-special {
+  display: flex;
+  background: var(--red, #cc202f);
+  color: white;
+  font: 600 17px/1.3 var(--font-c, sans-serif);
+}
+.garage-special a {
+  flex: 1;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+.garage-special strong { font-weight: 800; }
+.garage-special u { text-underline-offset: 3px; }
+.garage-special :focus-visible { outline: 2px solid white; outline-offset: -4px; }
+.special-track {
+  display: flex;
+  width: max-content;
+  animation: garage-scroll 36s linear infinite;
+}
+.special-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 100vw;
+  min-height: 44px;
+  white-space: nowrap;
+  gap: 20px;
+  padding: 6px 10px;
+}
+@keyframes garage-scroll {
+  to { transform: translateX(-50%); }
+}
+.garage-special.is-paused .special-track,
+.garage-special a:focus-visible .special-track { animation-play-state: paused; }
+@media (hover: hover) {
+  .garage-special:hover .special-track { animation-play-state: paused; }
+}
+.garage-special button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border: 0;
+  background: var(--red-dark, #a01824);
+  color: inherit;
+  cursor: pointer;
+}
+.garage-special button::before {
+  content: "";
+  width: 10px;
+  height: 14px;
+  border-inline: 3px solid;
+}
+.garage-special.is-paused button::before {
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+  border-right: 0;
+  border-left: 12px solid;
+}
+@media (max-width: 600px) {
+  .garage-special { font-size: 16px; }
+  .special-track { animation-duration: 42s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garage-special button, .garage-special [aria-hidden] { display: none; }
+  .special-track {
+    animation: none;
+    display: block;
+    width: auto;
+    padding: 10px 14px;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .special-copy { display: inline; white-space: normal; padding: 0; }
+  .special-copy > * { display: inline-block; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 600px) {
+  .special-copy > * { display: block; }
+  .special-copy .special-dot { display: none; }
+}

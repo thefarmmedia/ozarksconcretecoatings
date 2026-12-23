@@ -1,3 +1,37 @@
+// Show the offer even when the site's motion effects are disabled.
+(function () {
+  const nav = document.querySelector('nav');
+  if (!nav) return;
+
+  const banner = document.createElement('aside');
+  banner.className = 'garage-special';
+  banner.innerHTML = `
+    <a href="/#quote-form">
+      <span class="special-track">
+        <span class="special-copy">
+          <strong>NEW YEAR GARAGE FLOOR SPECIAL</strong> <span class="special-dot">•</span>
+          <span>2-car garages up to 450 sq ft: <strong>$2,495</strong></span> <span class="special-dot">•</span>
+          <span>3-car garages up to 650 sq ft: <strong>$3,495</strong></span> <span class="special-dot">•</span>
+          <span>Book by January 31 to lock in these prices</span> <span class="special-dot">•</span>
+          <u>Get your free estimate</u>
+          <span aria-hidden="true">•</span>
+        </span>
+      </span>
+    </a>
+    <button type="button" aria-label="Pause scrolling" aria-pressed="false"></button>`;
+
+  const track = banner.querySelector('.special-track');
+  const repeat = track.firstElementChild.cloneNode(true);
+  repeat.setAttribute('aria-hidden', 'true');
+  track.append(repeat);
+  const button = banner.querySelector('button');
+  button.addEventListener('click', () => {
+    const paused = banner.classList.toggle('is-paused');
+    button.setAttribute('aria-pressed', String(paused));
+  });
+  nav.after(banner);
+})();
+
 /* ═══════════════════════════════════════════════════════════
    OZARKS CONCRETE COATINGS — SITE-WIDE MOTION LAYER
    Needs /vendor/gsap.min.js, /vendor/ScrollTrigger.min.js, /vendor/lenis.min.js
